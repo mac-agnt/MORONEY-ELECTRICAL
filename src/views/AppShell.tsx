@@ -30,6 +30,9 @@ import AgentStudio from "./overlays/AgentStudio";
 import NewRecordDialog from "./overlays/NewRecordDialog";
 import CommandPalette from "./overlays/CommandPalette";
 import BackgroundGallery from "./overlays/BackgroundGallery";
+import OpsRouter from "./pages/ops/OpsRouter";
+import FieldApp from "./pages/ops/FieldApp";
+import { usePersona } from "./PersonaSwitch";
 
 type Props = { v: any };
 
@@ -70,6 +73,9 @@ function createMenu(v: any): MenuItem[] {
 }
 
 export default function AppShell({ v }: Props) {
+  const who = usePersona();
+  // The site electrician sees a phone-first view of their own work only: no rail, no commercial figures.
+  if (who.id === "field") return <FieldApp theme={v.theme} toggleTheme={v.toggleTheme} />;
   return (
     <>
     <div data-theme={v.theme} style={{"fontFamily":"var(--ui)","position":"relative","display":"flex","height":"calc(100 * var(--avh))","overflow":"hidden","background":"var(--bg)","color":"var(--ink)",...v.rootVars}}>
@@ -79,11 +85,11 @@ export default function AppShell({ v }: Props) {
       <nav data-rail-nav="1" style={css(v.railOuter)}>
         <div className={v.railOpen ? "rail-brand" : undefined} style={css(cat(v.railRowStyle, v.railOpen ? "" : "margin-bottom:18px"))}>
           <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
+            <img src="/brand/moroney-mark.svg" alt="" width={36} height={36} style={{ display: "block", width: 36, height: 36, borderRadius: "var(--cta-r,11px)" }} />
           </button>
           <span style={css(v.brandStyle)}>
             <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
+              {"Moroney Electrical"}
             </span>
             <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
               {"PULSE · OPERATIONS"}
@@ -145,10 +151,10 @@ export default function AppShell({ v }: Props) {
               <MeMini />
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {who.name}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {"Moroney Electrical · " + who.role}
                 </span>
               </span>
             </div>
@@ -187,6 +193,7 @@ export default function AppShell({ v }: Props) {
           {v.isAgents && !v.agentsApprovals && !v.agentsOrg && <Agents v={v} />}
           {v.agentsOrg && <OrgChart v={v} />}
           {v.agentsApprovals && <AgentsApprovals v={v} />}
+          {v.isOps && <OpsRouter page={v.opsPage} />}
         </div>
       </main>
       {v.showFab && (

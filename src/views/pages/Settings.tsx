@@ -3,6 +3,20 @@ import BrandLogo from "../../components/BrandLogo";
 import { markOf } from "../../components/brandMarks";
 import { createPortal } from "react-dom";
 import { Btn, Card, Chip, Menu, PageHead, SearchField, SectionHead, Stat, type Tone } from "../../components/ui";
+import { ops } from "../../ops/store";
+
+/** Puts every demo record back to how it started: jobs, tickets, tenders, roster, actions and logs. */
+function ResetDemo() {
+  const [ask, setAsk] = useState(false);
+  if (!ask) return <Btn onClick={() => setAsk(true)}>Reset demo data</Btn>;
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }} role="group" aria-label="Confirm reset">
+      <span style={{ fontSize: 13, color: "var(--dim)" }}>Undo every change made in this demo?</span>
+      <Btn variant="primary" onClick={() => { ops.reset(); setAsk(false); }}>Reset</Btn>
+      <Btn onClick={() => setAsk(false)}>Cancel</Btn>
+    </span>
+  );
+}
 import { usePersist } from "../../components/usePersist";
 import { ADMIN_CARDS, ADMIN_CHOICES, NOTIFY } from "../../logic/data";
 import { css } from "../../runtime/template";
@@ -679,10 +693,13 @@ export default function Settings({ v }: Props) {
         title="Settings"
         sub={`How Pulse is set up for ${ad.company || "the business"}: people, permissions, systems and governance.`}
         actions={
-          <Btn icon={<Ico d={CLOCK} size={14} sw={1.8} />} onClick={openHistory}>
-            Change history
-            {log.length > 0 && <span className="ad-count">{log.length}</span>}
-          </Btn>
+          <>
+            <ResetDemo />
+            <Btn icon={<Ico d={CLOCK} size={14} sw={1.8} />} onClick={openHistory}>
+              Change history
+              {log.length > 0 && <span className="ad-count">{log.length}</span>}
+            </Btn>
+          </>
         }
       >
         {urgent.length > 0 && (

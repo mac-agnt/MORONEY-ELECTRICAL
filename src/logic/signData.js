@@ -1,17 +1,18 @@
 /* Signatures (Work › Signatures): seed data for the e-sign tab.
    Re-skin per client like data.js: people, documents and wording all live here.
-   Times are minutes before the page loads, so the demo always reads as recent. */
+   Times are minutes before the page loads, so the demo always reads as recent.
+   All parties apart from Moroney Electrical, and every figure, are fictional. */
 
 const D = 1440, H = 60;
 
 /* Who is signed in. Envelopes with this email show "Your turn to sign". */
-export const SIGN_ME = { name: "Martin Kilbride", email: "martin@kilbridegroup.ie" };
+export const SIGN_ME = { name: "Sean Moroney", email: "sean@moroney.ie" };
 
 /* One colour per signer, in the order they are added. Muted enough to read on dark and light. */
 export const SIGN_COLORS = ["#5b8def", "#d98a3a", "#a07ad6", "#2fa39a"];
 
 /* Shown in the audit trail next to each signer's IP. */
-export const SIGN_WHERE = "Cork, IE";
+export const SIGN_WHERE = "Kilkenny, IE";
 
 /* Closing clauses every seeded document shares. */
 export const SIGN_COMMON_CLAUSES = [
@@ -22,193 +23,196 @@ export const SIGN_COMMON_CLAUSES = [
 
 /* Documents render as real pages. `sides` label the two signature columns; `org`/`addr` set the letterhead. */
 export const SIGN_DOCS = {
-  "trade-terms": {
-    title: "Trade Terms Agreement 2027", ref: "KB-TT-2027-014",
-    intro: "This agreement is made between Kilbride Group Ltd of Little Island, Cork (“Kilbride Group”) and Casey Builders Ltd of Carrigaline, Cork (“the Customer”). It sets the terms the Customer trades on for 2027.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
+  "variation": {
+    title: "Variation Instruction VI-07, ME-2481", ref: "ME-2481-VI-07",
+    intro: "This instruction is made under the contract of 02/06/2026 between Barrow Valley Developments Ltd of Carlow Business Park, Carlow (“the Employer”) and Moroney Electrical Contractors (Kilkenny) Ltd of Unit 5 Cillin Hill, Dublin Road, Kilkenny (“the Contractor”) for the electrical fit-out at Carlow Business Park.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "For Barrow Valley Developments Ltd"],
     clauses: [
-      ["Trade account", "Kilbride Group will hold a trade account for the Customer with a credit limit of €40,000. Orders that take the balance over the limit are held until payment clears or the limit is raised in writing."],
-      ["Discount tiers", "Tier two pricing applies from €40,000 of annual spend and tier three from €90,000. Spend is measured on paid invoices in the calendar year and reviewed each quarter."],
-      ["Payment", "Invoices are due thirty days from the end of the month of delivery. Kilbride Group may place the account on stop if any invoice is more than thirty days past due."],
-      ["Delivery", "Orders placed before 14:00 on a working day are delivered the next day anywhere in Cork city and county. Site deliveries need a named contact and safe access for a 7.5 tonne vehicle."],
-      ["Returns", "Unused stock in its original packaging can be returned within thirty days for credit, less a 10% handling charge. Special-order items cannot be returned."]
+      ["Instruction", "The Employer instructs the revised layout for Units 3 and 4 shown on drawing BV-E-214 rev D, issued 06/11/2026: relocated lighting, additional small power and re-routed containment."],
+      ["Value", "The variation is valued at €19,000 plus VAT, priced from the schedule of rates in appendix C of the contract. The breakdown is attached as schedule 1."],
+      ["Contract sum", "The contract sum moves from €485,000 to €504,000 plus VAT. The revised sum is included in the next monthly valuation."],
+      ["Programme", "The work is carried out within the current programme. Practical completion stays at 26/03/2027."],
+      ["Effect", "All other terms of the contract stay the same. Work under this instruction starts once both parties have signed."]
     ]
   },
-  "lease": {
-    title: "Lease Renewal, Unit 4 Ballincollig Business Park", ref: "HP-L-0447", org: "HEGARTY PROPERTY", addr: "South Mall, Cork",
-    intro: "This renewal is made between Hegarty Property Ltd of South Mall, Cork (“the Landlord”) and Kilbride Group Ltd of Little Island, Cork (“the Tenant”). It renews the lease of 1 February 2022 on the terms below.",
-    sides: ["For Hegarty Property Ltd", "For Kilbride Group Ltd"],
+  "subcontract": {
+    title: "Subcontract Order, Cable Containment", ref: "SO-2481-03",
+    intro: "This order is made between Moroney Electrical Contractors (Kilkenny) Ltd (“Moroney Electrical”) and Castle Containment Services Ltd of Tullow Road, Carlow (“the Subcontractor”) for cable containment on job ME-2481, Carlow Business Park.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "For Castle Containment Services Ltd"],
     clauses: [
-      ["Premises", "Unit 4, Ballincollig Business Park: a 1,850 sq m warehouse with trade counter, yard and twelve parking spaces, as outlined in red on the attached plan."],
-      ["Term", "Five years from 1 February 2027. The Tenant may end the lease at the end of year three by giving six months' written notice."],
-      ["Rent", "€148,000 a year plus VAT, paid quarterly in advance. Rent is reviewed to open market rent at the start of year four."],
-      ["Service charge", "The estate service charge is capped at €9,600 a year for the first three years and then follows actual cost."],
-      ["Repairs", "The Tenant keeps the interior in good repair. The Landlord stays responsible for the roof, the structure and the yard surface."]
+      ["Scope", "Supply and install cable tray, basket and trunking to Units 1 to 4 and the risers, as shown on drawings BV-E-201 to BV-E-214, including supports and fire stopping where containment passes through walls."],
+      ["Price", "€34,250 plus VAT, fixed. Measured variations are valued at the rates in schedule 2."],
+      ["Payment", "Monthly valuations, paid thirty days from the end of the month in which the valuation is agreed. Retention of 5% is held until practical completion."],
+      ["Programme", "On site from 16/11/2026 for eight weeks, following the programme issued by the Moroney Electrical site supervisor, Noel Comerford."],
+      ["Safety", "The Subcontractor's operatives hold current Safe Pass cards, attend the site induction and work to the RAMS issued for the job."]
     ]
   },
-  "supply": {
-    title: "Supply Agreement 2027", ref: "MPS-SA-2027-031", org: "MUNSTER PLUMBING SUPPLIES", addr: "Kinsale Road, Cork",
-    intro: "This agreement is made between Munster Plumbing Supplies Ltd of Kinsale Road, Cork (“the Supplier”) and Kilbride Group Ltd of Little Island, Cork (“the Customer”).",
-    sides: ["For Munster Plumbing Supplies Ltd", "For Kilbride Group Ltd"],
+  "completion": {
+    title: "Completion Certificate Sign-off, ME-2494", ref: "ME-2494-CC-01",
+    intro: "This sign-off covers the electrical completion certificate for the rewire of Castlecomer Credit Union, Main Street, Castlecomer, carried out by Moroney Electrical Contractors (Kilkenny) Ltd, a registered electrical contractor with Safe Electric.",
+    sides: ["Checked for Moroney Electrical", "Countersigned for Moroney Electrical"],
     clauses: [
-      ["Products", "Boilers, cylinders, pipe and fittings listed in Schedule 1, delivered to the Customer's sites at Little Island, Ballincollig and Mallow."],
-      ["Pricing", "Schedule 1 prices are fixed for twelve months from 1 January 2027. Copper lines move monthly with the LME copper price."],
-      ["Volume rebate", "A 2.5% rebate applies to annual purchases above €600,000, paid as a credit note in February of the following year."],
-      ["Lead times", "Stock lines arrive within 48 hours of order. Non-stock lines arrive within ten working days unless the Supplier confirms otherwise in writing."],
-      ["Faulty goods", "Products meet the relevant IS EN standards. Faulty goods are replaced or credited within fourteen days of notice."]
+      ["Installation", "Full rewire of the ground and first floors: new distribution board, lighting, small power, data cabinet supply and emergency lighting."],
+      ["Inspection and testing", "Tested on 11/12/2026 and 14/12/2026. The schedule of test results is attached, with every circuit within the limits in I.S. 10101."],
+      ["Certificate", "Completion certificate 0418236 is issued to Castlecomer Credit Union and logged with Safe Electric once both signatures are in place."],
+      ["Handover", "As-fitted drawings, the circuit chart and the emergency lighting log book are handed to the branch manager with the certificate."]
+    ]
+  },
+  "rams": {
+    title: "RAMS Acknowledgement, Main Switchroom Shutdown", ref: "ME-2506-RAMS-B",
+    intro: "This acknowledgement covers the risk assessment and method statement, revision B, for the main switchroom shutdown at Nore Valley Foods, Ferrybank, on Saturday 19/12/2026 (job ME-2506), carried out by Moroney Electrical Contractors (Kilkenny) Ltd.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "For Nore Valley Foods Ltd"],
+    clauses: [
+      ["Shutdown window", "Isolation at 06:00 and power restored by 18:00. Cold stores run on hired generators for the full window."],
+      ["Permit to work", "The Nore Valley Foods engineering manager issues the permit. Moroney Electrical locks and tags every isolation point and logs it on the permit sheet."],
+      ["Supervision", "A Moroney Electrical site supervisor is on site from isolation until power is restored and the permit is handed back."],
+      ["Briefing", "Everyone on site attends the 05:45 briefing and signs the RAMS before work starts. Visitors are escorted."],
+      ["Emergency", "First aiders and the assembly point are named in section 6 of the RAMS. The switchroom stays locked when unattended."]
     ]
   },
   "credit": {
-    title: "Trade Credit Application", ref: "KB-CA-2026-118",
-    intro: "This application is made by Fitzgerald Heating Ltd, company number 584213, of Mallow Road, Cork (“the Applicant”) to Kilbride Group Ltd for a trade account.",
-    sides: ["Approved for Kilbride Group Ltd", "For the Applicant"],
+    title: "Credit Account Application", ref: "NEW-CA-2026-087", org: "NORE ELECTRICAL WHOLESALE", addr: "Purcellsinch Business Park, Kilkenny",
+    intro: "This application is made by Moroney Electrical Contractors (Kilkenny) Ltd of Unit 5 Cillin Hill, Dublin Road, Kilkenny R95 EH1R (“the Applicant”) to Nore Electrical Wholesale Ltd (“the Supplier”) for a credit account.",
+    sides: ["For Nore Electrical Wholesale Ltd", "For Moroney Electrical Contractors (Kilkenny) Ltd"],
     clauses: [
-      ["Credit requested", "A limit of €15,000 on thirty-day terms, for plumbing and heating supplies collected from the trade counter or delivered to site."],
-      ["References", "Bank: AIB, Patrick Street, Cork. Trade: Munster Plumbing Supplies and Cork Electrical Wholesale, both trading with the Applicant since 2019."],
-      ["Retention of title", "Goods remain the property of Kilbride Group until they are paid for in full, even where they have been fitted."],
-      ["Late payment", "Overdue balances carry interest under the European Communities (Late Payment in Commercial Transactions) Regulations 2012."],
-      ["Credit checks", "The Applicant agrees to Kilbride Group running credit checks and sharing payment history with credit reference agencies."]
+      ["Credit requested", "A limit of €60,000 on thirty-day terms, for cable, switchgear, lighting and accessories collected from the branch or delivered to site."],
+      ["Ordering", "Orders are placed by named staff only, each against a Moroney Electrical purchase order number. Shane Tobin, Purchasing Manager, holds the list of named staff."],
+      ["Delivery", "Orders placed before 15:00 are delivered next working day to sites in Kilkenny, Carlow, Waterford and Wexford."],
+      ["Retention of title", "Goods remain the property of the Supplier until they are paid for in full, even where they have been installed."],
+      ["Late payment", "Overdue balances carry interest under the European Communities (Late Payment in Commercial Transactions) Regulations 2012."]
     ]
   },
-  "variation": {
-    title: "Contract Variation, Senior Installer", ref: "KB-HR-2026-022",
-    intro: "This letter varies the contract of employment between Kilbride Group Ltd (“the Company”) and Séamus Byrne (“the Employee”) dated 4 April 2016. All other terms stay the same.",
-    sides: ["For Kilbride Group Ltd", "Employee"],
+  "supply": {
+    title: "Supply Terms 2027", ref: "SES-ST-2027-012", org: "SOUTHEAST SWITCHGEAR", addr: "IDA Business Park, Waterford",
+    intro: "These terms are agreed between Southeast Switchgear Ltd of Waterford (“the Supplier”) and Moroney Electrical Contractors (Kilkenny) Ltd (“the Customer”) for 2027.",
+    sides: ["For Southeast Switchgear Ltd", "For Moroney Electrical Contractors (Kilkenny) Ltd"],
     clauses: [
-      ["Role", "Senior installer, based at the Ballincollig depot, effective 1 December 2026."],
-      ["Pay", "Annual salary rises to €58,500, paid monthly. On-call weeks are paid at €180 each, on a rota of one week in four."],
-      ["Hours", "Thirty-nine hours a week across five days. Call-outs during an on-call week count toward overtime at time and a half."],
-      ["Vehicle", "A company van and fuel card for business use. Private use is limited to travel between home and the depot."],
-      ["Training", "The Company pays for RGII renewal and heat pump certification. Fees are repayable on a sliding scale if the Employee leaves within twelve months."]
+      ["Products", "Distribution boards, MCCBs, ACBs and bespoke panel builds, as listed in schedule 1."],
+      ["Pricing", "Schedule 1 prices hold from 01/01/2027 to 30/06/2027 and are then reviewed with thirty days' notice."],
+      ["Lead times", "Stock boards within three working days. Panel builds within six weeks of approved drawings."],
+      ["Shutdown support", "For planned shutdowns, the Supplier delivers the day before and holds a spare MCCB of each rating on site until power is restored."]
     ]
   },
-  "site-access": {
-    title: "Site Access Agreement, Riverside Quarter", ref: "RD-SA-0912", org: "RIVERSIDE DEVELOPMENTS", addr: "Lapps Quay, Cork",
-    intro: "This agreement is made between Riverside Developments Ltd (“the Developer”) and Kilbride Group Ltd (“the Supplier”) for deliveries to the Riverside Quarter site on Monahan Road, Cork.",
-    sides: ["For Riverside Developments Ltd", "For Kilbride Group Ltd"],
+  "calloff": {
+    title: "Call-off 14, Callan Road Public Lighting", ref: "KCC-PL-L2-014", org: "KILKENNY COUNTY COUNCIL", addr: "County Hall, John Street, Kilkenny",
+    intro: "This call-off is made under Lot 2 of the public lighting framework between Kilkenny County Council (“the Council”) and Moroney Electrical Contractors (Kilkenny) Ltd (“the Contractor”).",
+    sides: ["For Kilkenny County Council", "For Moroney Electrical Contractors (Kilkenny) Ltd"],
     clauses: [
-      ["Access", "Deliveries run Monday to Friday, 07:30 to 16:00, through Gate B. Vehicles over 7.5 tonnes need 24 hours' notice to the site office."],
-      ["Safety", "Drivers hold a current Safe Pass, wear site PPE and complete the site induction before their first delivery."],
-      ["Storage", "Materials may be stored in compound C2. They stay at the Supplier's risk until handed over to the Developer's foreman."],
-      ["Insurance", "The Supplier holds public liability cover of at least €6.5 million and provides a certificate on request."]
+      ["Works", "Replace 46 sodium lanterns with LED lanterns on the Callan Road, including new photocells and column testing."],
+      ["Price", "€38,640 plus VAT, priced from the framework schedule of rates."],
+      ["Programme", "Works complete within six weeks of the order. Night work only on the national route section."],
+      ["Traffic management", "The Contractor provides traffic management to Chapter 8 and books road space with the Council two weeks ahead."]
     ]
   },
-  "payment-plan": {
-    title: "Payment Plan Agreement", ref: "KB-PP-2026-007",
-    intro: "This agreement is made between Kilbride Group Ltd (“Kilbride Group”) and Dunne & Sons Ltd of Bishopstown, Cork (“the Customer”) to clear the overdue balance on the Customer's trade account.",
-    sides: ["For Kilbride Group Ltd", "For Dunne & Sons Ltd"],
+  "weekend": {
+    title: "Weekend Supervision Assignment, ME-2506", ref: "ME-HR-2026-041",
+    intro: "This letter confirms a weekend supervision assignment between Moroney Electrical Contractors (Kilkenny) Ltd (“the Company”) and the site supervisor named below. All other terms of employment stay the same.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "Site supervisor"],
     clauses: [
-      ["Balance", "€28,410 is overdue across nine invoices, the oldest being INV-10233. The Customer accepts the balance as correct."],
-      ["Instalments", "Six monthly payments of €4,735 by direct debit, starting 15 December 2026."],
-      ["Account status", "The account stays on stop until two instalments clear. It then reopens with a €10,000 limit, with orders above that paid on delivery."],
-      ["Default", "If an instalment is more than seven days late, the full remaining balance falls due at once."],
-      ["Guarantee", "The personal guarantee in section four of the 2011 credit application stays in force until the balance is cleared."]
-    ]
-  },
-  "van-hire": {
-    title: "Vehicle Hire Agreement", ref: "CVR-H-5530", org: "CORK VAN RENTALS", addr: "Tramore Road, Cork",
-    intro: "This agreement is made between Cork Van Rentals Ltd (“the Owner”) and Kilbride Group Ltd (“the Hirer”) for the hire of the vehicles listed below.",
-    sides: ["For Cork Van Rentals Ltd", "For Kilbride Group Ltd"],
-    clauses: [
-      ["Vehicles", "Four Ford Transit Custom vans on twelve month hire from 6 January 2027, replacing Vans 01 to 04."],
-      ["Charges", "€1,140 per van per month including servicing and tyres. Fuel, tolls and fines are paid by the Hirer."],
-      ["Mileage", "36,000 km per van per year. Extra mileage is charged at €0.12 per km at the end of the hire."],
-      ["Insurance", "Fully comprehensive cover for named drivers aged 25 and over who have held a full licence for two years."]
+      ["Assignment", "Site supervisor for the main switchroom shutdown at Nore Valley Foods, Saturday 19/12/2026, 05:30 to 18:30."],
+      ["Pay", "Saturday hours at time and a half, plus a supervision allowance of €120 for the day."],
+      ["Responsibilities", "Runs the 05:45 briefing, holds the permit to work with the Nore Valley Foods engineering manager and signs off each isolation."],
+      ["Time off", "A day in lieu is taken within four weeks, agreed with the contracts manager."]
     ]
   },
   "framework": {
-    title: "Framework Agreement 2026", ref: "KB-FW-2026-003",
-    intro: "This framework is made between Kilbride Group Ltd and Casey Builders Ltd of Carrigaline, Cork. It sets the discount tiers and payment terms for 2026.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
+    title: "Public Lighting Framework 2025 to 2028, Lot 2", ref: "KCC-PL-L2",
+    intro: "This framework is made between Kilkenny County Council and Moroney Electrical Contractors (Kilkenny) Ltd for the maintenance and upgrade of public lighting across County Kilkenny.",
+    sides: ["For Kilkenny County Council", "For Moroney Electrical Contractors (Kilkenny) Ltd"],
     clauses: [
-      ["Discount tiers", "Tier two applies from €40,000 of annual spend. Casey Builders passed this threshold in August 2026."],
-      ["Pricing", "Prices follow the June supplier agreement with Munster Plumbing Supplies. Changes there flow through without a separate negotiation."],
-      ["Termination", "Either party may end the framework on sixty days' notice. Nothing here prevents the account being placed on stop for non-payment."]
+      ["Term", "Three years from 01/03/2025, with an option to extend by one year."],
+      ["Response", "Faults are attended within five working days, or within 24 hours where the Council marks them urgent."],
+      ["Pricing", "Call-offs are priced from the schedule of rates, reviewed each March in line with the SEO rates for the sector."]
     ]
   },
   "quote": {
-    title: "Quote Acceptance, Q-2291", ref: "Q-2291",
-    intro: "Quote Q-2291 from Kilbride Group Ltd to Ó Riain Builders, Glanmire, for the heating package at Ashgrove, units 1 to 6. Signing below accepts the quote.",
-    sides: ["For Kilbride Group Ltd", "Accepted for the customer"],
+    title: "Small Works Quote Acceptance, Q-3318", ref: "Q-3318",
+    intro: "Quote Q-3318 from Moroney Electrical Contractors (Kilkenny) Ltd to Slaney Pharma, Wexford, for two EV chargers in the visitor car park. Signing below accepts the quote.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "Accepted for the customer"],
     clauses: [
-      ["Scope", "Six air-to-water heat pumps with cylinders, manifolds and underfloor pipework, delivered in two drops to suit the build programme."],
-      ["Price", "€61,880 plus VAT at 23%, held for thirty days from the date of the quote."],
-      ["Payment", "30% on acceptance. The balance is due thirty days after the final delivery."]
+      ["Scope", "Supply and install two 22 kW EV chargers, a new submain from the main LV board and ducting to the car park."],
+      ["Price", "€14,860 plus VAT at 13.5%, held for thirty days from the date of the quote."],
+      ["Payment", "Invoiced on completion, due thirty days after the completion certificate is issued."]
     ]
   },
   "licence": {
-    title: "Licence Agreement, Mallow Yard", ref: "KB-LIC-2026-002",
-    intro: "This licence is made between Blackwater Estates Ltd (“the Licensor”) and Kilbride Group Ltd (“the Licensee”) for use of the yard at Annabella, Mallow.",
-    sides: ["For Blackwater Estates Ltd", "For Kilbride Group Ltd"],
+    title: "Licence Agreement, Storage Compound", ref: "ME-LIC-2026-002",
+    intro: "This licence is made between Purcellsinch Estates Ltd (“the Licensor”) and Moroney Electrical Contractors (Kilkenny) Ltd (“the Licensee”) for a fenced storage compound at Purcellsinch Business Park, Kilkenny.",
+    sides: ["For Purcellsinch Estates Ltd", "For Moroney Electrical Contractors (Kilkenny) Ltd"],
     clauses: [
-      ["Use", "Open storage of pipe, cylinders and building materials, and parking for up to six company vans."],
-      ["Fee", "€2,350 a month plus VAT, paid monthly in advance. The licence runs from month to month."],
-      ["Ending", "Either party may end the licence on one month's written notice. The yard is handed back clear of stock."]
+      ["Use", "Storage of cable drums, containment and lighting columns, and parking for up to eight company vans."],
+      ["Fee", "€1,850 a month plus VAT, paid monthly in advance. The licence runs from month to month."],
+      ["Ending", "Either party may end the licence on one month's written notice. The compound is handed back clear."]
     ]
   },
   "nda": {
-    title: "Mutual Non-Disclosure Agreement", ref: "KB-NDA-2026-019",
-    intro: "This agreement is made between Kilbride Group Ltd and Lee Valley Mechanical Ltd ahead of talks about a joint tender for the Mercy Hospital plant room upgrade.",
-    sides: ["For Kilbride Group Ltd", "For Lee Valley Mechanical Ltd"],
+    title: "Mutual Non-Disclosure Agreement", ref: "ME-NDA-2026-011",
+    intro: "This agreement is made between Moroney Electrical Contractors (Kilkenny) Ltd and Slaney Pharma Ltd ahead of the release of drawings for the QC laboratory tender, TN-0607.",
+    sides: ["For Moroney Electrical Contractors (Kilkenny) Ltd", "For Slaney Pharma Ltd"],
     clauses: [
-      ["Confidential information", "Pricing, supplier terms, drawings and anything marked confidential that either party shares during the talks."],
-      ["Use", "Confidential information is used only to prepare the joint tender, and shared only with staff who need it for that purpose."],
-      ["Duration", "These obligations last for two years from signing, whether or not the tender goes ahead."]
+      ["Confidential information", "Process drawings, cleanroom layouts, ATEX zoning and anything marked confidential that either party shares."],
+      ["Use", "Confidential information is used only to prepare the tender, and shared only with staff who need it for that purpose."],
+      ["Duration", "These obligations last for three years from signing, whether or not the tender is awarded."]
     ]
   }
 };
 
 /* What "From Canvas" offers. `doc` points at SIGN_DOCS. */
 export const SIGN_CANVAS_PICKS = [
-  { name: "Casey Builders framework 2026.pdf", where: "Clients / Casey Builders", meta: "2 pages", doc: "framework" },
-  { name: "Quote template.pdf", where: "Templates", meta: "2 pages", doc: "quote" },
-  { name: "Mallow yard licence.pdf", where: "Company OS / Property", meta: "2 pages", doc: "licence" },
-  { name: "Lee Valley Mechanical NDA.pdf", where: "Clients / Lee Valley Mechanical", meta: "2 pages", doc: "nda" }
+  { name: "KCC public lighting framework 2025 to 2028.pdf", where: "Customers / Kilkenny County Council", meta: "2 pages", doc: "framework" },
+  { name: "Small works quote template.pdf", where: "Templates", meta: "2 pages", doc: "quote" },
+  { name: "Purcellsinch compound licence.pdf", where: "Company OS / Finance and costing", meta: "2 pages", doc: "licence" },
+  { name: "Slaney Pharma NDA.pdf", where: "Company OS / Estimating and tenders", meta: "2 pages", doc: "nda" }
 ];
 
 /* Envelopes in the Sent list, newest work first. `party` is the signature column (0 left, 1 right). */
 export const SIGN_ENVELOPES = [
-  { id: "env-casey", title: "Casey Builders trade terms 2027", doc: "trade-terms", status: "waiting", sentAgo: 3 * D + 2 * H,
-    message: "Hi Dermot, here are the 2027 trade terms we went through on Tuesday. Sign where marked and they apply from 1 January. Martin",
+  { id: "env-vi07", title: "VI-07 variation sign-off, Barrow Valley Developments", doc: "variation", status: "waiting", sentAgo: 2 * D + 3 * H,
+    message: "Gavin, variation VI-07 for the Units 3 and 4 layout change, as walked through on site on Friday. Breakdown in schedule 1. Sign where marked and it goes into the next valuation. Sean",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 3 * D + 2 * H - 4 },
-      { name: "Dermot Casey", email: "dermot@caseybuilders.ie", party: 1, state: "viewed", viewedAgo: D + 3 * H }
+      { name: "Sean Moroney", email: "sean@moroney.ie", party: 0, me: true, state: "signed", signedAgo: 2 * D + 3 * H - 5 },
+      { name: "Gavin Delaney", email: "gavin.delaney@barrowvalleydev.ie", party: 1, state: "viewed", viewedAgo: D + 2 * H }
     ] },
-  { id: "env-lease", title: "Ballincollig depot lease renewal", doc: "lease", status: "waiting", sentAgo: D + 5 * H,
-    message: "Brian, the renewal as agreed between the solicitors. Sign first and I'll countersign. Martin",
+  { id: "env-cert", title: "Completion cert sign-off, ME-2494 Castlecomer Credit Union", doc: "completion", status: "waiting", sentAgo: 5 * H,
+    message: "Sean, test results checked against the drawings and all in order. Countersign and the cert goes to the branch today. Gráinne",
     signers: [
-      { name: "Brian Hegarty", email: "brian@hegartyproperty.ie", party: 0, state: "signed", viewedAgo: D + 2 * H, signedAgo: 20 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "waiting" }
+      { name: "Gráinne Lacey", email: "grainne.lacey@moroney.ie", party: 0, state: "signed", signedAgo: 5 * H - 3 },
+      { name: "Sean Moroney", email: "sean@moroney.ie", party: 1, me: true, state: "waiting" }
     ] },
-  { id: "env-dunne", title: "Dunne & Sons payment plan", doc: "payment-plan", status: "draft", editedAgo: 7 * D + 2 * H, signers: [] },
-  { id: "env-vans", title: "Van fleet hire, Cork Van Rentals", doc: "van-hire", status: "draft", editedAgo: 2 * D + 4 * H,
-    message: "Declan, the hire agreement for the four Transits from January. Tom countersigns for us. Martin",
+  { id: "env-rams", title: "RAMS acknowledgement, Nore Valley Foods shutdown", doc: "rams", status: "waiting", sentAgo: 20 * H,
+    message: "Aisling, RAMS rev B for Saturday's switchroom shutdown. Sign to confirm and we will issue it to the crew at the 05:45 briefing. Declan",
     signers: [
-      { name: "Declan Murphy", email: "declan@corkvanrentals.ie", party: 0, state: "waiting" },
-      { name: "Tom Walsh", email: "tom@kilbridegroup.ie", party: 1, state: "waiting" }
+      { name: "Declan Brennan", email: "declan.brennan@moroney.ie", party: 0, state: "signed", signedAgo: 20 * H - 6 },
+      { name: "Aisling Keane", email: "aisling.keane@norevalleyfoods.ie", party: 1, state: "viewed", viewedAgo: 9 * H }
     ] },
-  { id: "env-seamus", title: "Séamus Byrne contract variation", doc: "variation", status: "signed", sentAgo: 9 * D,
-    message: "Séamus, your updated contract with the new rate and on-call terms. Martin",
+  { id: "env-weekend", title: "Weekend supervision assignment, ME-2506", doc: "weekend", status: "draft", editedAgo: 3 * H,
+    message: "Supervision for the Nore Valley Foods shutdown on Saturday 19/12/2026. Declan",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 9 * D - 10 },
-      { name: "Séamus Byrne", email: "seamus@kilbridegroup.ie", party: 1, state: "signed", viewedAgo: 8 * D + 6 * H, signedAgo: 8 * D }
+      { name: "Declan Brennan", email: "declan.brennan@moroney.ie", party: 0, state: "waiting" },
+      { name: "Tadhg Ryan", email: "tadhg.ryan@moroney.ie", party: 1, state: "waiting" }
     ] },
-  { id: "env-munster", title: "Munster Plumbing supply agreement 2027", doc: "supply", status: "signed", sentAgo: 16 * D,
-    message: "Cathal, the 2027 supply agreement with the copper clause as discussed. Martin",
+  { id: "env-subcon", title: "ME-2481 containment subcontract order", doc: "subcontract", status: "signed", sentAgo: 12 * D,
+    message: "Niall, subcontract order SO-2481-03 for the containment at Carlow Business Park, at the price agreed on Tuesday. Orla",
     signers: [
-      { name: "Cathal Moore", email: "cathal@munsterplumbing.ie", party: 0, state: "signed", viewedAgo: 15 * D + 4 * H, signedAgo: 13 * D + 2 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 13 * D }
+      { name: "Orla Kavanagh", email: "orla.kavanagh@moroney.ie", party: 0, state: "signed", signedAgo: 12 * D - 8 },
+      { name: "Niall Fennelly", email: "niall@castlecontainment.ie", party: 1, state: "signed", viewedAgo: 11 * D + 5 * H, signedAgo: 11 * D }
     ] },
-  { id: "env-fitz", title: "Fitzgerald Heating credit application", doc: "credit", status: "signed", sentAgo: 22 * D,
-    message: "Máire, the credit application for your new account. Aoife countersigns once the references are back. Martin",
+  { id: "env-credit", title: "Nore Electrical Wholesale credit account form", doc: "credit", status: "signed", sentAgo: 16 * D,
+    message: "Brendan, the credit account form with the €60,000 limit we agreed. Rachel signs for us. Sean",
     signers: [
-      { name: "Máire Fitzgerald", email: "maire@fitzheating.ie", party: 1, state: "signed", viewedAgo: 22 * D - 50, signedAgo: 21 * D + 3 * H },
-      { name: "Aoife Nolan", email: "aoife@kilbridegroup.ie", party: 0, state: "signed", signedAgo: 21 * D }
+      { name: "Brendan Purcell", email: "brendan.purcell@norewholesale.ie", party: 0, state: "signed", viewedAgo: 16 * D - 40, signedAgo: 15 * D + 4 * H },
+      { name: "Rachel Doyle", email: "rachel.doyle@moroney.ie", party: 1, state: "signed", signedAgo: 15 * D }
     ] },
-  { id: "env-riverside", title: "Riverside Developments site access agreement", doc: "site-access", status: "signed", sentAgo: 30 * D,
-    message: "Gráinne, the site access agreement for deliveries to Riverside Quarter. Martin",
+  { id: "env-switchgear", title: "Southeast Switchgear supply terms 2027", doc: "supply", status: "signed", sentAgo: 21 * D,
+    message: "Mark, the 2027 supply terms with the shutdown support clause as discussed. Shane",
     signers: [
-      { name: "Gráinne Walsh", email: "grainne@riversidedev.ie", party: 0, state: "signed", viewedAgo: 30 * D - 40, signedAgo: 29 * D + H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 29 * D }
+      { name: "Mark Kinsella", email: "mark.kinsella@southeastswitchgear.ie", party: 0, state: "signed", viewedAgo: 21 * D - 60, signedAgo: 20 * D + 2 * H },
+      { name: "Shane Tobin", email: "shane.tobin@moroney.ie", party: 1, state: "signed", signedAgo: 20 * D }
+    ] },
+  { id: "env-kcc", title: "KCC call-off 14, Callan Road lighting", doc: "calloff", status: "signed", sentAgo: 30 * D,
+    message: "Siobhán, call-off 14 for the Callan Road lanterns, priced from the framework rates. Paddy",
+    signers: [
+      { name: "Siobhán Grace", email: "siobhan.grace@kilkennycountycouncil.ie", party: 0, state: "signed", viewedAgo: 30 * D - 45, signedAgo: 29 * D + H },
+      { name: "Paddy Dowling", email: "paddy.dowling@moroney.ie", party: 1, state: "signed", signedAgo: 29 * D }
     ] }
 ];

@@ -9,10 +9,10 @@ import { PLACES, SITES } from "../../../../components/geo";
 
 const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const WORK = ["Boiler service", "Heat pump install", "Pre-install survey", "Radiator swap", "Commissioning", "Leak repair"];
-const CLIENTS = ["Casey Builders", "Dunne & Sons", "Fitzgerald Heating", "Riverside Developments", "Ó Riain, Glanmire", "Kelleher, Cobh", "Murphy, Douglas", "Walsh, Blarney"];
+const WORK = ["Small works call-out", "Emergency lighting test", "Fire alarm service", "Distribution board change", "Periodic inspection", "Public lighting repair"];
+const CLIENTS = ["Kilkenny Packaging Works", "Barrow Valley Developments", "Nore Valley Foods", "Slaney Pharma, Wexford", "Suir Quay Logistics, Waterford", "Kilkenny County Council", "Ossory Schools Trust", "Castlecomer Credit Union"];
 // Where the yards and this week's sites really are: GEO in data.js, re-skinned per client.
-const HOME: [number, number] = [51.9, -8.47];
+const HOME: [number, number] = [52.661, -7.233];
 
 /* Operations: who is where this week, the yards and the vans on the road, and
    jobs by month. Unassigned work sits in its own lane with an Assign button. */
@@ -55,8 +55,8 @@ export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
       });
     });
     const open: Job[] = [
-      { id: "u-1", lane: "Unassigned", day: Math.min(4, dow + 1), start: 9, dur: 2, title: "Site visit", client: "Ballincollig depot", loc: locOf("Ballincollig"), locColor: locColor(locOf("Ballincollig")) },
-      { id: "u-2", lane: "Unassigned", day: Math.min(4, dow + 2), start: 14, dur: 1.5, title: "Pre-install survey", client: "Ó Riain, Glanmire", loc: locOf("Head"), locColor: locColor(locOf("Head")) },
+      { id: "u-1", lane: "Unassigned", day: Math.min(4, dow + 1), start: 9, dur: 2, title: "Site visit", client: "Carlow Business Park", loc: locOf("Carlow"), locColor: locColor(locOf("Carlow")) },
+      { id: "u-2", lane: "Unassigned", day: Math.min(4, dow + 2), start: 14, dur: 1.5, title: "Periodic inspection", client: "Castlecomer Credit Union", loc: locOf("Kilkenny"), locColor: locColor(locOf("Kilkenny")) },
     ];
     return { baseJobs: jobs.concat(open), lanes0: crew.map((r) => r[0]) };
   }, [a]); // crew, locs and dow all derive from a and today

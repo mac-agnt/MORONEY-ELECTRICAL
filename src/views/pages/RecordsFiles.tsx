@@ -184,7 +184,7 @@ export default function RecordsFiles({ v }: Props) {
   const tab = ui.tab === "archived" && !archived.length && !last ? "all" : ui.tab;
   const scoped = tab === "archived" ? archived : tab === "all" ? live : live.filter((d) => d.folder === tab);
 
-  // Sub-folders come from each document's path ("Certificates / Installers").
+  // Sub-folders come from each document's path ("Certificates / Electricians").
   const subKey = (d: Doc) => (d.sub ? d.folder + "::" + d.sub : "");
   const subLabel = (id: string) => {
     const [f, s] = id.split("::");

@@ -1,4 +1,6 @@
+import { useRef, useState } from "react";
 import { Seg } from "../components/ui";
+import { PersonaPopover, usePersona } from "./PersonaSwitch";
 import { usePersist } from "../components/usePersist";
 import type { Ev } from "./pages/work/calendar/model";
 import * as M from "./topbar/model";
@@ -29,20 +31,24 @@ function useStatus() {
 
 const WORD: Record<M.Mode, string> = { available: "Available", focus: "Focus", away: "Away" };
 
-/** Avatar, name and role. The dot on the avatar is your status. */
+/** Avatar, name and role. The dot on the avatar is your status; pressing the avatar opens Change view. */
 export function MeRow() {
   const { status } = useStatus();
+  const who = usePersona();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   return (
     <div className="me-row">
-      <div className={"me-avatar is-" + status.mode} title={WORD[status.mode]}>
-        {M.ME.initials}
-      </div>
+      <button ref={ref} type="button" className={"me-avatar is-" + status.mode} title={"Change view (" + WORD[status.mode] + ")"} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {who.initials}
+      </button>
       <div className="me-who">
-        <div className="me-name">{M.ME.name}</div>
+        <div className="me-name">{who.name}</div>
         <div className="me-role">
-          {M.ME.org} · {M.ME.role}
+          {M.ME.org} · {who.role}
         </div>
       </div>
+      {open && ref.current && <PersonaPopover anchor={ref.current} place="above" onClose={() => setOpen(false)} />}
     </div>
   );
 }
@@ -66,12 +72,18 @@ export function MeStatus() {
   );
 }
 
-/** The collapsed rail's avatar, with the same status dot. */
+/** The collapsed rail's avatar, with the same status dot. It opens Change view too. */
 export function MeMini() {
   const { status } = useStatus();
+  const who = usePersona();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   return (
-    <div className={"me-avatar is-mini is-" + status.mode} title={M.ME.name + ", " + WORD[status.mode]}>
-      {M.ME.initials}
-    </div>
+    <>
+      <button ref={ref} type="button" className={"me-avatar is-mini is-" + status.mode} title={who.name + ", " + WORD[status.mode] + ". Change view"} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {who.initials}
+      </button>
+      {open && ref.current && <PersonaPopover anchor={ref.current} place="right" onClose={() => setOpen(false)} />}
+    </>
   );
 }

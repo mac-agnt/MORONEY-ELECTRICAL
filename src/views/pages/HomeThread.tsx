@@ -11,6 +11,7 @@ import { Ico } from "./work/Ico";
    themselves in, a confirmation for write tools, and one primary action with a quiet second. */
 
 type Cell = { v: string };
+type Row = { cells: Cell[]; run?: (() => void) | null };
 type Action = { label: string; bg: string; run: () => void };
 type Msg = {
   isUser?: boolean;
@@ -21,7 +22,7 @@ type Msg = {
   toolDot?: string;
   hasTable?: boolean;
   cols?: string[];
-  rows?: { cells: Cell[] }[];
+  rows?: Row[];
   hasConfirm?: boolean;
   confirmSummary?: string;
   confirmHash?: string;
@@ -100,7 +101,7 @@ const initials = (s: string) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 
-function Rows({ cols, rows, source }: { cols: string[]; rows: { cells: Cell[] }[]; source?: string }) {
+function Rows({ cols, rows, source }: { cols: string[]; rows: Row[]; source?: string }) {
   const kinds: Kind[] = cols.map((c, ci) => {
     const vals = rows.map((r) => String(r.cells[ci]?.v ?? ""));
     if (ci > 0 && STATUS_COL.test(c)) return "status";
@@ -133,7 +134,16 @@ function Rows({ cols, rows, source }: { cols: string[]; rows: { cells: Cell[] }[
         ))}
       </div>
       {rows.map((r, ri) => (
-        <div key={ri} className="hm-tr" role="row" style={{ "--i": ri } as CSSProperties}>
+        <div
+          key={ri}
+          className={r.run ? "hm-tr is-link" : "hm-tr"}
+          role="row"
+          style={{ "--i": ri } as CSSProperties}
+          tabIndex={r.run ? 0 : undefined}
+          title={r.run ? "Open the record" : undefined}
+          onClick={r.run || undefined}
+          onKeyDown={r.run ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.run!(); } } : undefined}
+        >
           {r.cells.map((cell, ci) => {
             const val = String(cell.v ?? "");
             const kind = kinds[ci] || "text";

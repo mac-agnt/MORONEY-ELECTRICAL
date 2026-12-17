@@ -1,32 +1,45 @@
 /* Seed data for Work › Canvas (pages, sheets, trackers, pipelines and files).
-   Re-skin per client like data.js: names, folders, people and contents. */
+   Re-skin per client like data.js: names, folders, people and contents.
+   All jobs, figures and records are fictional demonstration data. */
 
 /* People who own or edit things. "me" is whoever is signed in. */
 export const CANVAS_PEOPLE = {
-  me:       {name:"Martin Kilbride", short:"Me", initials:"MK", tint:"var(--accent)"},
-  aoife:    {name:"Aoife Nolan", short:"Aoife Nolan", initials:"AN", tint:"#9fd6f0"},
-  tom:      {name:"Tom Walsh", short:"Tom Walsh", initials:"TW", tint:"#e6c78a"},
-  niamh:    {name:"Niamh Cronin", short:"Niamh Cronin", initials:"NC", tint:"#c8b4f0"},
-  seamus:   {name:"Séamus Byrne", short:"Séamus Byrne", initials:"SB", tint:"#e2a08c"},
+  me:       {name:"Sean Moroney", short:"Me", initials:"SM", tint:"var(--accent)"},
+  orla:     {name:"Orla Kavanagh", short:"Orla Kavanagh", initials:"OK", tint:"#9fd6f0"},
+  rachel:   {name:"Rachel Doyle", short:"Rachel Doyle", initials:"RD", tint:"#e6c78a"},
+  declan:   {name:"Declan Brennan", short:"Declan Brennan", initials:"DB", tint:"#c8b4f0"},
+  fiona:    {name:"Fiona Hennessy", short:"Fiona Hennessy", initials:"FH", tint:"#e2a08c"},
+  mc:       {name:"Marie-Claire", short:"Marie-Claire", initials:"MC", tint:"#9fd6f0"},
+  ciaran:   {name:"Ciarán Phelan", short:"Ciarán Phelan", initials:"CP", tint:"#e6c78a"},
+  paddy:    {name:"Paddy Dowling", short:"Paddy Dowling", initials:"PD", tint:"#c8b4f0"},
+  eamon:    {name:"Eamon Kehoe", short:"Eamon Kehoe", initials:"EK", tint:"#e2a08c"},
+  shane:    {name:"Shane Tobin", short:"Shane Tobin", initials:"ST", tint:"#9fd6f0"},
+  grainne:  {name:"Gráinne Lacey", short:"Gráinne Lacey", initials:"GL", tint:"#e6c78a"},
+  noel:     {name:"Noel Comerford", short:"Noel Comerford", initials:"NC", tint:"#c8b4f0"},
+  tadhg:    {name:"Tadhg Ryan", short:"Tadhg Ryan", initials:"TR", tint:"#e2a08c"},
+  kevin:    {name:"Kevin Butler", short:"Kevin Butler", initials:"KB", tint:"#9fd6f0"},
+  jamie:    {name:"Jamie Fitzgerald", short:"Jamie Fitzgerald", initials:"JF", tint:"#e6c78a"},
   uploaded: {name:"Uploaded", short:"Uploaded", initials:"", tint:""},
   signed:   {name:"Signatures", short:"Signatures", initials:"", tint:""}
 };
 
 export const CANVAS_FOLDERS = [
-  {id:"clients", name:"Clients", parent:null},
-  {id:"casey", name:"Casey Builders", parent:"clients"},
-  {id:"dunne", name:"Dunne & Sons Ltd", parent:"clients"},
-  {id:"fitz", name:"Fitzgerald Heating", parent:"clients"},
-  {id:"riverside", name:"Riverside Developments", parent:"clients"},
+  {id:"clients", name:"Customers", parent:null},
+  {id:"kpw", name:"Kilkenny Packaging Works", parent:"clients"},
+  {id:"bvd", name:"Barrow Valley Developments", parent:"clients"},
+  {id:"nvf", name:"Nore Valley Foods", parent:"clients"},
+  {id:"kcc", name:"Kilkenny County Council", parent:"clients"},
   {id:"os", name:"Company OS", parent:null},
-  {id:"sales", name:"Sales", parent:"os"},
-  {id:"accounts", name:"Accounts and finance", parent:"os"},
-  {id:"hr", name:"People and HR", parent:"os"},
-  {id:"depots", name:"Depots", parent:null},
-  {id:"ballincollig", name:"Ballincollig", parent:"depots"},
-  {id:"mallow", name:"Mallow yard", parent:"depots"},
+  {id:"contracts", name:"Contracts meetings", parent:"os"},
+  {id:"estimating", name:"Estimating and tenders", parent:"os"},
+  {id:"finance", name:"Finance and costing", parent:"os"},
+  {id:"hr", name:"People and training", parent:"os"},
+  {id:"jobs", name:"Live jobs", parent:null},
+  {id:"me2481", name:"ME-2481 Carlow Business Park", parent:"jobs"},
+  {id:"me2506", name:"ME-2506 Nore Valley Foods shutdown", parent:"jobs"},
+  {id:"small", name:"Small works", parent:"jobs"},
   {id:"compliance", name:"Compliance", parent:null},
-  {id:"proposals", name:"Proposals", parent:null},
+  {id:"proposals", name:"Quotes and proposals", parent:null},
   {id:"signed", name:"Signed documents", parent:null},
   {id:"templates", name:"Templates", parent:null}
 ];
@@ -35,133 +48,169 @@ export const CANVAS_FOLDERS = [
    access: me (only me) | people (n people) | company | public (link) | records
    ago: minutes since the last activity. live: who has it open right now. */
 export const CANVAS_DOCS = [
-  {id:"d-casey-plan", title:"Casey Builders account plan 2027", kind:"page", folder:"casey", owner:"aoife", access:"people", people:3, ago:52, shared:true, live:["aoife"]},
-  {id:"d-move", title:"Ballincollig depot move", kind:"tracker", folder:"ballincollig", owner:"tom", access:"people", people:4, ago:130, shared:true, live:["tom","niamh"]},
-  {id:"d-dunne-plan", title:"Dunne & Sons recovery plan", kind:"page", folder:"dunne", owner:"me", access:"me", ago:240},
-  {id:"d-pipeline", title:"Trade account pipeline", kind:"pipeline", folder:"sales", owner:"me", access:"company", ago:60 * 20, starred:true},
-  {id:"d-monthend", title:"Month-end close checklist", kind:"tracker", folder:"accounts", owner:"aoife", access:"company", ago:60 * 26, shared:true, starred:true},
-  {id:"d-prop-river", title:"Riverside block C heating proposal", kind:"page", folder:"proposals", owner:"me", access:"people", people:2, ago:60 * 30},
-  {id:"d-quote", title:"Quote calculator", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 72, starred:true, live:["aoife"]},
-  {id:"d-stock", title:"Weekly stock check", kind:"sheet", folder:"mallow", owner:"niamh", access:"company", ago:60 * 24 * 2, shared:true},
-  {id:"d-playbook", title:"Credit control playbook", kind:"page", folder:"accounts", owner:"aoife", access:"company", ago:60 * 24 * 5, shared:true},
-  {id:"d-vans", title:"Van fleet costs 2026", kind:"sheet", folder:"accounts", owner:"tom", access:"people", people:2, ago:60 * 24 * 6, shared:true},
-  {id:"f-fitz-prop", title:"Fitzgerald Heating boiler upgrade.pdf", kind:"pdf", folder:"proposals", owner:"me", access:"public", ago:60 * 24 * 7, size:"640 KB", pages:4,
-   body:["Proposal to replace the oil boiler at the Fitzgerald Heating showroom with a 30kW condensing gas combi, including flue, controls and a system flush.",
-     "Fixed price €6,840 plus VAT at 13.5%. Works take two days and the showroom stays open throughout.",
-     "Valid for 30 days. Payment on 30-day trade terms once the commissioning certificate is issued."]},
-  {id:"d-prices", title:"Price list Q1 2027", kind:"sheet", folder:"sales", owner:"me", access:"public", ago:60 * 24 * 8},
-  {id:"d-onboarding", title:"Installer onboarding", kind:"page", folder:"hr", owner:"tom", access:"company", ago:60 * 24 * 13, shared:true},
-  {id:"f-casey-fw", title:"Casey Builders framework 2026.pdf", kind:"pdf", folder:"casey", owner:"uploaded", access:"records", ago:60 * 24 * 21, size:"412 KB", pages:6,
-   body:["The framework sets the discount tiers for 2026 and the payment terms Casey Builders trade on. Tier two applies from €40k of annual spend, which they passed in August.",
-     "Pricing is fixed to the June supplier agreement, so a change on the Munster side flows through here rather than being renegotiated separately.",
-     "Termination requires sixty days' notice on either side. Nothing in the document blocks putting the account on stop for non-payment."]},
-  {id:"f-dunne-credit", title:"Dunne & Sons credit application.pdf", kind:"pdf", folder:"dunne", owner:"uploaded", access:"records", ago:60 * 24 * 19, size:"1.2 MB", pages:4,
-   body:["The original 2011 application, signed by Liam Dunne, setting a €20,000 limit against thirty-day terms.",
-     "Days-to-pay ran at twelve for most of that period and moved to seventy-four after May 2026, which is what put the account on stop.",
-     "The personal guarantee in section four is still in force and has never been called on."]},
-  {id:"f-mallow", title:"Mallow yard licence.pdf", kind:"pdf", folder:"mallow", owner:"uploaded", access:"records", ago:60 * 24 * 40, size:"220 KB", pages:3,
-   body:["Licence to occupy the yard at Mallow Business Park for storage of plumbing and heating stock. Term runs to 31 March 2028.",
-     "Rent is €1,450 a month, reviewed every two years. Hazardous materials need written consent from the landlord first."]},
-  {id:"f-gas", title:"Gas Safe certificates 2026.pdf", kind:"pdf", folder:"compliance", owner:"uploaded", access:"records", ago:60 * 24 * 55, size:"2.4 MB", pages:9,
-   body:["Current registration certificates for all nine installers. Séamus Byrne's renewal is due in January and has been booked.",
-     "Each certificate lists the categories the installer is cleared for. Commercial catering is limited to two people."]},
-  {id:"f-signed-munster", title:"Munster Plumbing supply agreement 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 13, size:"318 KB", pages:3,
-   body:["Supply agreement between Munster Plumbing Supplies and Kilbride Group for 2027. Signed by Cathal Moore and Martin Kilbride.",
-     "Prices hold to 31 March 2027, then move with the published list. Delivery to Little Island within two working days."]},
-  {id:"f-signed-fitz", title:"Fitzgerald Heating credit application (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 16, size:"204 KB", pages:2,
-   body:["Credit application from Fitzgerald Heating for a €15,000 limit on thirty-day terms. Signed by Máire Fitzgerald and Aoife Nolan."]},
-  {id:"f-signed-seamus", title:"Séamus Byrne contract variation (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 22, size:"96 KB", pages:2,
-   body:["Variation to Séamus Byrne's employment contract moving his base to Ballincollig from 1 December 2026. Signed by Séamus Byrne and Martin Kilbride."]},
-  {id:"f-signed-river", title:"Riverside Developments site access (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 29, size:"151 KB", pages:2,
-   body:["Site access agreement for block C at the Riverside scheme. Signed by Gráinne Walsh and Martin Kilbride."]},
-  {id:"d-tpl-proposal", title:"Proposal template", kind:"page", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 34},
-  {id:"d-tpl-survey", title:"Site survey form", kind:"page", folder:"templates", owner:"seamus", access:"company", ago:60 * 24 * 41, shared:true},
-  {id:"d-tpl-costing", title:"Job costing sheet", kind:"sheet", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 48},
-  {id:"b-prices-25", title:"Price list 2025", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 24 * 9, binned:true},
-  {id:"b-xmas", title:"Christmas opening hours, draft", kind:"page", folder:"", owner:"niamh", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
+  {id:"d-contracts-thu", title:"Thursday contracts meeting notes", kind:"page", folder:"contracts", owner:"me", access:"people", people:6, ago:25, shared:true, starred:true, live:["orla"]},
+  {id:"d-2481-plan", title:"ME-2481 recovery plan", kind:"page", folder:"me2481", owner:"orla", access:"people", people:4, ago:48, shared:true, live:["orla","rachel"]},
+  {id:"d-livecosts", title:"LiveCosts week 51 costing sheet", kind:"sheet", folder:"finance", owner:"rachel", access:"people", people:6, ago:60 * 3, shared:true, starred:true},
+  {id:"d-smallworks", title:"Small works outstanding tracker", kind:"tracker", folder:"small", owner:"mc", access:"company", ago:70, shared:true, live:["mc"]},
+  {id:"d-weekend", title:"Weekend supervision cover", kind:"tracker", folder:"contracts", owner:"declan", access:"people", people:5, ago:60 * 5, shared:true},
+  {id:"d-tenders", title:"Tender register (Excel import)", kind:"sheet", folder:"estimating", owner:"fiona", access:"company", ago:60 * 20, shared:true, starred:true},
+  {id:"d-snags", title:"Snag list ME-2481", kind:"tracker", folder:"me2481", owner:"orla", access:"people", people:3, ago:60 * 26, shared:true},
+  {id:"d-tender-pipe", title:"Tender pipeline", kind:"pipeline", folder:"estimating", owner:"me", access:"company", ago:60 * 30, starred:true},
+  {id:"d-quote", title:"Small works quote calculator", kind:"sheet", folder:"small", owner:"mc", access:"company", ago:60 * 48, shared:true, live:["mc"]},
+  {id:"d-2506-plan", title:"ME-2506 shutdown plan, Saturday 19/12/2026", kind:"page", folder:"me2506", owner:"declan", access:"people", people:4, ago:60 * 9, shared:true},
+  {id:"d-safe-electric", title:"Completion certs and Safe Electric", kind:"page", folder:"compliance", owner:"grainne", access:"company", ago:60 * 24 * 4, shared:true},
+  {id:"d-prop-bvd2", title:"Barrow Valley phase 2 electrical proposal", kind:"page", folder:"proposals", owner:"fiona", access:"people", people:2, ago:60 * 24 * 2, shared:true},
+  {id:"d-overtime", title:"Overtime by site, December", kind:"sheet", folder:"finance", owner:"rachel", access:"people", people:3, ago:60 * 24 * 3, shared:true},
+  {id:"d-onboarding", title:"Apprentice onboarding", kind:"page", folder:"hr", owner:"grainne", access:"company", ago:60 * 24 * 12, shared:true},
+  {id:"f-bvd-contract", title:"ME-2481 Barrow Valley contract.pdf", kind:"pdf", folder:"bvd", owner:"uploaded", access:"records", ago:60 * 24 * 18, size:"1.1 MB", pages:12,
+   body:["Contract between Barrow Valley Developments and Moroney Electrical for the electrical fit-out of the Carlow Business Park scheme, job ME-2481. Contract sum €485,000 plus VAT.",
+     "Variations are valued at the schedule of rates in appendix C and need a signed instruction from the employer's representative before the work is carried out.",
+     "Practical completion is set for 26/03/2027. Retention is 5%, halved at practical completion and released after the twelve-month defects period."]},
+  {id:"f-kpw-sla", title:"Kilkenny Packaging Works maintenance agreement.pdf", kind:"pdf", folder:"kpw", owner:"uploaded", access:"records", ago:60 * 24 * 26, size:"480 KB", pages:5,
+   body:["Planned and reactive maintenance for the Kilkenny Packaging Works plant at the Hebron Industrial Estate. Reactive call-outs are attended within four hours, 07:00 to 19:00, Monday to Saturday.",
+     "Parts up to €750 per visit can be ordered without the customer's sign-off and are invoiced at cost plus 12%.",
+     "Marie-Claire coordinates visits. Line 2 and Line 3 conveyors are covered under schedule B."]},
+  {id:"f-kcc-framework", title:"KCC public lighting framework 2025 to 2028.pdf", kind:"pdf", folder:"kcc", owner:"uploaded", access:"records", ago:60 * 24 * 33, size:"2.2 MB", pages:18,
+   body:["Framework agreement with Kilkenny County Council for the maintenance and upgrade of public lighting across the county. Lot 2, awarded 01/03/2025 for three years with a one-year extension.",
+     "Faults reported by the council are attended within five working days, or within 24 hours where the council marks them urgent.",
+     "Call-offs are priced from the schedule of rates. Paddy Dowling is the named contracts manager."]},
+  {id:"f-nvf-rams", title:"Nore Valley Foods shutdown RAMS, rev B.pdf", kind:"pdf", folder:"nvf", owner:"uploaded", access:"records", ago:60 * 24, size:"760 KB", pages:8,
+   body:["Risk assessment and method statement for the main switchroom shutdown at Nore Valley Foods on Saturday 19/12/2026, job ME-2506. Isolation from 06:00, power restored by 18:00.",
+     "Permit to work issued by the Nore Valley Foods engineering manager. Lock-out and tag-out on every isolation point, logged on the permit sheet.",
+     "A Moroney site supervisor is on site for the full shutdown. Everyone on site signs the RAMS acknowledgement before work starts."]},
+  {id:"f-safe-electric", title:"Safe Electric registration 2026.pdf", kind:"pdf", folder:"compliance", owner:"uploaded", access:"records", ago:60 * 24 * 60, size:"340 KB", pages:2,
+   body:["Moroney Electrical Contractors (Kilkenny) Ltd is a registered electrical contractor with Safe Electric for 2026. Registration renews in March 2027.",
+     "Gráinne Lacey holds the completion certificate books and signs off certs before they are issued to customers."]},
+  {id:"f-insurance", title:"Insurance schedule 2026 to 2027.pdf", kind:"pdf", folder:"compliance", owner:"uploaded", access:"records", ago:60 * 24 * 74, size:"610 KB", pages:4,
+   body:["Employer's liability €13 million, public liability €6.5 million and contract works cover to €2 million per contract.",
+     "Cover runs from 01/02/2026 to 31/01/2027. The renewal meeting with the broker is booked for January."]},
+  {id:"f-signed-subcon", title:"ME-2481 containment subcontract order (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 11, size:"188 KB", pages:3,
+   body:["Subcontract order SO-2481-03 for cable containment at Carlow Business Park, €34,250 plus VAT. Signed by Orla Kavanagh for Moroney Electrical and Niall Fennelly for Castle Containment Services."]},
+  {id:"f-signed-credit", title:"Nore Electrical Wholesale credit account form (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 15, size:"142 KB", pages:2,
+   body:["Credit account with Nore Electrical Wholesale for €60,000 on thirty-day terms. Signed by Rachel Doyle for Moroney Electrical and Brendan Purcell for Nore Electrical Wholesale."]},
+  {id:"f-signed-switchgear", title:"Southeast Switchgear supply terms 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 20, size:"256 KB", pages:3,
+   body:["Supply terms for distribution boards, MCCBs and panel builds for 2027. Signed by Shane Tobin for Moroney Electrical and Mark Kinsella for Southeast Switchgear."]},
+  {id:"f-signed-kcc", title:"KCC call-off 14, Callan Road lighting (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 28, size:"120 KB", pages:2,
+   body:["Call-off 14 under the public lighting framework: 46 LED lanterns on the Callan Road, €38,640 plus VAT. Signed by Paddy Dowling and Siobhán Grace for Kilkenny County Council."]},
+  {id:"d-tpl-quote", title:"Small works quote template", kind:"page", folder:"templates", owner:"mc", access:"company", ago:60 * 24 * 34, shared:true},
+  {id:"d-tpl-rams", title:"RAMS template", kind:"page", folder:"templates", owner:"grainne", access:"company", ago:60 * 24 * 41, shared:true},
+  {id:"d-tpl-costing", title:"Job costing sheet", kind:"sheet", folder:"templates", owner:"rachel", access:"company", ago:60 * 24 * 48, shared:true},
+  {id:"b-tenders-25", title:"Tender register 2025", kind:"sheet", folder:"estimating", owner:"fiona", access:"company", ago:60 * 24 * 9, binned:true, shared:true},
+  {id:"b-xmas", title:"Christmas shutdown rota, draft", kind:"page", folder:"", owner:"declan", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
 ];
 
 /* Page contents. Each block: [type, text, checked]. Types: h1 h2 h3 p bullet number todo quote callout divider */
 export const CANVAS_PAGES = {
-  "d-casey-plan": [
-    ["callout","Tier two pricing applies from €40k of annual spend. Casey passed it in August, so every 2027 quote starts from tier two."],
-    ["h2","Where the account stands"],
-    ["p","Casey Builders are the best payers on the book: twelve days on average, €6,120 open today and nothing overdue. Most of their spend is first fix for the Carrigaline and Ballincollig schemes."],
-    ["h2","Goals for 2027"],
-    ["todo","Get the 2027 trade terms signed. Sent through Signatures, waiting on Dermot.", false],
-    ["todo","Quote Carrigaline phase two first fix", true],
-    ["todo","Move them onto monthly statements", false],
-    ["h2","Contacts"],
-    ["bullet","Dermot Casey, buyer. Prefers WhatsApp for quotes and wants prices held to March."],
-    ["bullet","Accounts go to accounts@caseybuilders.ie, not to Dermot."],
-    ["quote","If you can hold the June copper price until March, the whole of phase two goes through you. Dermot, call on 14 Nov."]
+  "d-contracts-thu": [
+    ["callout","Thursday 17/12/2026, 08:30, boardroom at Cillin Hill. Sean, Orla, Declan, Ciarán, Paddy, Rachel and Fiona."],
+    ["h2","Agenda"],
+    ["number","ME-2481 Carlow Business Park: Orla's recovery plan (ACT-301)"],
+    ["number","Contracts manager workload: Declan is carrying 14 active jobs"],
+    ["number","Weekend cover: Nore Valley Foods shutdown on Saturday 19/12/2026"],
+    ["number","Tenders: five awaiting an outcome, and TN-0611 to close"],
+    ["h2","ME-2481"],
+    ["p","Monday's 07:00 LiveCosts report flagged it. Forecast final cost is €451,000 against a €405,000 budget, so €46,000 over. On a €485,000 contract that leaves €34,000 gross profit and a 7.01% margin."],
+    ["bullet","Labour +€31,000, materials +€18,000, subcontract -€3,000"],
+    ["bullet","Orla brings the recovery plan. Rachel has the cost heads from LiveCosts."],
+    ["h2","Workload"],
+    ["p","Declan holds 14 active residential and small-works jobs. The others run 6 to 9. Five of his job reviews are overdue."],
+    ["h2","Actions"],
+    ["todo","ACT-301: ME-2481 recovery plan to this meeting. Orla Kavanagh", true],
+    ["todo","Name a supervisor for ME-2506 on Saturday 19/12/2026. Declan Brennan", false],
+    ["todo","Move two of Declan's small works jobs to another contracts manager. Sean Moroney", false],
+    ["todo","Close TN-0611 in the tender log as lost to Ferris Electrical Services at €588,900. Fiona Hennessy", false],
+    ["quote","Get the variation priced and in front of Barrow Valley before Christmas. Sean, Monday 14/12/2026"]
   ],
-  "d-dunne-plan": [
-    ["callout","On stop since 11 Nov. €28,410 open across nine invoices, the oldest at 74 days."],
-    ["h2","The offer"],
-    ["p","A payment plan: €8,000 now, then €5,100 a month for four months. The stop lifts once the first payment clears, with new orders on pro-forma until the balance is under €10,000."],
-    ["h2","Next steps"],
-    ["todo","Check the personal guarantee in section four still holds", true],
-    ["todo","Call Liam Dunne before Friday", false],
-    ["todo","Send the payment plan for signature", false],
-    ["p","If Liam says no, the guarantee is the fallback. Aoife has the paperwork."]
-  ],
-  "d-prop-river": [
-    ["h2","Scope"],
-    ["p","Heating and hot water for the 24 apartments in block C: air-to-water heat pumps, underfloor heating on every floor and a central plant room."],
-    ["bullet","Design, supply and install, including commissioning"],
-    ["bullet","BER-compliant controls in each apartment"],
-    ["bullet","Two-year labour warranty, manufacturer warranty on plant"],
-    ["h2","Price"],
-    ["p","€186,400 plus VAT, in three stage payments: 30% on order, 50% at first fix, 20% on commissioning."],
-    ["h2","Programme"],
-    ["p","Eleven weeks on site from the start of February, working around the dry-lining crew."]
-  ],
-  "d-playbook": [
-    ["p","How we chase, in order. Helios runs the first three steps on its own and stops at the fourth for a person."],
-    ["h2","The ladder"],
-    ["number","Day 1 past due: a friendly reminder with the invoice attached."],
-    ["number","Day 7: a second reminder, copying the account owner."],
-    ["number","Day 14: a phone call, logged against the account."],
-    ["number","Day 30: the account goes on stop. Aoife or Martin approves."],
-    ["h2","Accounts on watch"],
-    ["p","Dunne & Sons Ltd is on stop at 74 days. Fitzgerald Heating and Riverside Developments are on watch past 60 days."],
+  "d-2481-plan": [
+    ["callout","ACT-301. Raised by Sean on Monday 14/12/2026 after the 07:00 costing report. Owner Orla Kavanagh, for Thursday's contracts meeting."],
+    ["h2","Where the job stands"],
+    ["p","Contract €485,000 with Barrow Valley Developments. Budget €405,000. Forecast final cost €451,000, which leaves forecast gross profit of €34,000 and a margin of 7.01%, down from 16.5% at tender."],
+    ["h2","Where the €46,000 went"],
+    ["bullet","Labour, +€31,000. The second-fix crew carried two extra weeks while the ceiling grid ran late."],
+    ["bullet","Materials, +€18,000. Tray and SWA prices moved after tender, and containment was re-ordered after the client's layout change in Units 3 and 4."],
+    ["bullet","Subcontract, -€3,000. The containment subcontract came in under its allowance."],
+    ["h2","The plan"],
+    ["todo","Price the Units 3 and 4 layout change as variation VI-07 and send it to Barrow Valley for sign-off", true],
+    ["todo","Shane to re-quote the remaining tray and trunking with Nore Electrical Wholesale and Leinster Cable and Supply", true],
+    ["todo","Cap site overtime at 10 hours a week per operative from Monday 21/12/2026", false],
+    ["todo","Weekly forecast from LiveCosts to Sean every Monday until handover", false],
+    ["h2","Target"],
+    ["p","Recover €19,000 through VI-07 and €8,000 on materials. That brings the forecast margin back to about 12.1%."],
     ["divider"],
-    ["p","Last reviewed by Aoife Nolan, November 2026."]
+    ["p","Noel Comerford is site supervisor. Snags are tracked in Snag list ME-2481."]
+  ],
+  "d-2506-plan": [
+    ["callout","Saturday 19/12/2026, 06:00 to 18:00. Main switchroom shutdown at Nore Valley Foods. Contracts manager Declan Brennan."],
+    ["h2","Scope"],
+    ["bullet","Replace the main incomer ACB and two outgoing MCCBs"],
+    ["bullet","Thermographic survey of the main LV board once power is back"],
+    ["bullet","Test and re-label every outgoing way"],
+    ["h2","Crew"],
+    ["p","Four electricians and one apprentice. Site supervisor to be named; Tadhg Ryan and Kevin Butler have both been asked."],
+    ["h2","Before Saturday"],
+    ["todo","RAMS rev B issued to Nore Valley Foods", true],
+    ["todo","Switchgear delivered from Southeast Switchgear, Friday 18/12/2026", false],
+    ["todo","RAMS acknowledgement signed by everyone on the crew", false],
+    ["todo","Generator hire confirmed for the cold stores", true]
+  ],
+  "d-safe-electric": [
+    ["p","How a completion certificate goes out, in order. Gráinne signs off every cert before it leaves the building."],
+    ["h2","The steps"],
+    ["number","The electrician completes the test results on site and uploads them to the job."],
+    ["number","The site supervisor checks the schedule of test results against the drawings."],
+    ["number","Gráinne reviews and countersigns the completion certificate."],
+    ["number","The cert is issued to the customer and logged with Safe Electric."],
+    ["h2","Waiting on sign-off"],
+    ["p","ME-2494 Castlecomer Credit Union rewire is with Sean for countersignature in Signatures."],
+    ["divider"],
+    ["p","Last reviewed by Gráinne Lacey, December 2026."]
+  ],
+  "d-prop-bvd2": [
+    ["h2","Scope"],
+    ["p","Electrical fit-out of Units 5 to 8 at Carlow Business Park, phase 2: lighting, small power, containment, fire alarm and emergency lighting."],
+    ["bullet","Design, supply, install, test and commission"],
+    ["bullet","LED lighting with DALI controls in each unit"],
+    ["bullet","Completion certificates for each unit at handover"],
+    ["h2","Price"],
+    ["p","€528,000 plus VAT, valued monthly against the schedule of rates."],
+    ["h2","Programme"],
+    ["p","Sixteen weeks on site from April 2027, following on from phase 1."]
   ],
   "d-onboarding": [
-    ["p","What a new installer needs in their first week, in the order they need it."],
+    ["p","What a new apprentice needs in their first week, in the order they need it."],
     ["h2","Day one"],
-    ["todo","Van keys, fuel card and the stock app on their phone", false],
-    ["todo","Gas Safe certificate copied into Compliance", false],
-    ["todo","Shadow Séamus on two jobs", false],
+    ["todo","Safe Pass and Manual Handling certs copied into Compliance", false],
+    ["todo","PPE, tool kit and voltage indicator issued", false],
+    ["todo","Blip set up on their phone for clock-ins", false],
     ["h2","By Friday"],
-    ["todo","First solo service call, checked by a senior installer", false],
-    ["todo","Timesheet and mileage set up with Accounts", false]
+    ["todo","Shadow a qualified electrician on two small works jobs", false],
+    ["todo","Site induction for their first contract job", false]
   ],
-  "d-tpl-proposal": [
+  "d-tpl-quote": [
     ["h2","Scope"],
-    ["p","What we will do, room by room or system by system."],
+    ["p","What we will do, circuit by circuit or area by area."],
     ["h2","Price"],
-    ["p","The fixed price, VAT rate and stage payments."],
-    ["h2","Programme"],
-    ["p","Start date, time on site and what we need from the client."],
+    ["p","Labour, materials, the VAT rate and payment terms."],
+    ["h2","Access"],
+    ["p","When we can work, isolations needed and what we need from the customer."],
     ["h2","Terms"],
-    ["p","Valid for 30 days. Thirty-day trade terms once the commissioning certificate is issued."]
+    ["p","Valid for 30 days. Completion certificate issued once the work is tested."]
   ],
-  "d-tpl-survey": [
-    ["p","Fill this in on site. Photos go in the job folder."],
-    ["h2","Property"],
-    ["bullet","Address and access notes"],
-    ["bullet","Existing system and age"],
-    ["h2","Readings"],
-    ["bullet","Gas pressure at the meter"],
-    ["bullet","Flow rate and temperature at the furthest outlet"],
-    ["h2","Recommendation"],
-    ["p","What we would fit, and why."]
+  "d-tpl-rams": [
+    ["p","Fill this in for every job with an isolation, work at height or a live environment."],
+    ["h2","The job"],
+    ["bullet","Site, job number and date"],
+    ["bullet","Contracts manager and site supervisor"],
+    ["h2","Hazards and controls"],
+    ["bullet","Isolation points, lock-out and permit to work"],
+    ["bullet","Work at height and access equipment"],
+    ["h2","Method"],
+    ["p","Step by step, in the order the work happens."],
+    ["h2","Acknowledgement"],
+    ["p","Everyone on site signs before work starts."]
   ],
   "b-xmas": [
-    ["p","Counters close at 1pm on 24 Dec and reopen on 29 Dec. Mallow yard stays closed until 2 Jan."]
+    ["p","Office closes at 13:00 on 23/12/2026 and reopens on 04/01/2027. Emergency call-out cover runs throughout."]
   ],
   "t-meeting": [
     ["p","Date, time and who was there."],
@@ -175,67 +224,87 @@ export const CANVAS_PAGES = {
 /* Sheets. rows: first row first; strings starting with = are formulas.
    fmt: per-column number format (eur | pct). bold: 1-based rows drawn bold. */
 export const CANVAS_SHEETS = {
+  "d-livecosts": [
+    {name:"Week 51", widths:{A:90, B:240, C:130}, fmt:{D:"eur", E:"eur", F:"eur", G:"eur", H:"eur"}, bold:[1, 11],
+     rows:[
+       ["Job","Project","CM","Contract","Budget","Cost to date","Forecast final","Over budget","Margin %"],
+       ["ME-2481","Carlow Business Park fit-out","Orla Kavanagh","485000","405000","318600","451000","=G2-E2","=ROUND((1-G2/D2)*100,2)"],
+       ["ME-2470","Slaney Pharma ATEX upgrade, Wexford","Ciarán Phelan","338000","281000","206400","289200","=G3-E3","=ROUND((1-G3/D3)*100,2)"],
+       ["ME-2463","Suir Quay Logistics lighting, Waterford","Ciarán Phelan","212000","178000","151200","184500","=G4-E4","=ROUND((1-G4/D4)*100,2)"],
+       ["ME-2488","Ossory Schools Trust extension","Declan Brennan","126000","104500","71300","107900","=G5-E5","=ROUND((1-G5/D5)*100,2)"],
+       ["ME-2452","KCC public lighting, Callan Road","Paddy Dowling","264000","219000","188700","214600","=G6-E6","=ROUND((1-G6/D6)*100,2)"],
+       ["ME-2499","Kilkenny Packaging Works, Line 3 power","Ciarán Phelan","146000","119000","62400","117800","=G7-E7","=ROUND((1-G7/D7)*100,2)"],
+       ["ME-2494","Castlecomer Credit Union rewire","Declan Brennan","82000","66800","39500","66200","=G8-E8","=ROUND((1-G8/D8)*100,2)"],
+       ["ME-2506","Nore Valley Foods shutdown works","Declan Brennan","68000","54500","21800","54100","=G9-E9","=ROUND((1-G9/D9)*100,2)"],
+       [],
+       ["Total","","","=SUM(D2:D9)","=SUM(E2:E9)","=SUM(F2:F9)","=SUM(G2:G9)","=G11-E11","=ROUND((1-G11/D11)*100,2)"]
+     ]},
+    {name:"ME-2481 by cost head", widths:{A:200}, fmt:{B:"eur", C:"eur", D:"eur"}, bold:[1, 7],
+     rows:[
+       ["Cost head","Budget","Forecast","Variance"],
+       ["Labour","210000","241000","=C2-B2"],
+       ["Materials","145000","163000","=C3-B3"],
+       ["Subcontract","38000","35000","=C4-B4"],
+       ["Prelims and plant","12000","12000","=C5-B5"],
+       [],
+       ["Total","=SUM(B2:B5)","=SUM(C2:C5)","=C7-B7"]
+     ]}
+  ],
+  "d-tenders": [
+    {name:"Tender log", widths:{A:80, B:260, C:170, D:130, F:100, G:140, H:300}, fmt:{E:"eur"}, bold:[1],
+     rows:[
+       ["Ref","Project","Main contractor","Estimator","Our price","Submitted","Status","Note"],
+       ["TN-0598","St Canice's school extension, Kilkenny","Ossory Construction","Eamon Kehoe","186500","02/09/2026","Won","Started on site 09/11/2026"],
+       ["TN-0603","Suir Quay Logistics warehouse, Waterford","Dunmore Build Group","Fiona Hennessy","742000","23/09/2026","Awaiting outcome","Clarifications answered 20/11/2026"],
+       ["TN-0607","Slaney Pharma QC laboratory, Wexford","Liffey Ridge Contractors","Fiona Hennessy","1184000","07/10/2026","Awaiting outcome","Interview held 03/12/2026"],
+       ["TN-0611","Carlow Industrial Estate Unit 4 fit-out","Barrowline Contracts","Eamon Kehoe","612400","14/10/2026","Lost, price","Outlook note says still with QS. Barrowline email 02/12/2026: Ferris Electrical Services won at €588,900"],
+       ["TN-0614","Castlecomer Credit Union refurbishment","Castlecomer Civil","Eamon Kehoe","94800","28/10/2026","Awaiting outcome",""],
+       ["TN-0618","Kilkenny Packaging Works, Line 4 power","Ossory Construction","Fiona Hennessy","268300","11/11/2026","Awaiting outcome","Client asked for a phased price"],
+       ["TN-0620","Ossory Schools Trust, Thomastown campus","Ossory Construction","Eamon Kehoe","158900","25/11/2026","Awaiting outcome",""],
+       ["TN-0622","Carlow Business Park phase 2","Barrowline Contracts","Fiona Hennessy","528000","","Pricing","Due 08/01/2027"]
+     ]},
+    {name:"Summary", widths:{A:200}, fmt:{B:"eur"}, bold:[1],
+     rows:[
+       ["Status","Value"],
+       ["Awaiting outcome","=E3+E4+E6+E7+E8"],
+       ["Won this year","186500"],
+       ["Pricing","528000"]
+     ]}
+  ],
   "d-quote": [
-    {name:"Quote", widths:{A:210, E:170}, fmt:{C:"eur", D:"eur"}, bold:[1, 11],
+    {name:"Quote", widths:{A:240, E:170}, fmt:{C:"eur", D:"eur"}, bold:[1, 10],
      rows:[
        ["Item","Qty","Unit","Total","Notes"],
-       ["Combi boiler 30kW","1","1450","=B2*C2","Includes flue kit"],
-       ["Radiator 600 x 1200","8","96.5","=B3*C3",""],
-       ["Copper pipe 15mm, 3m","24","11.8","=B4*C4",""],
-       ["Fittings pack","6","22","=B5*C5",""],
-       ["Labour, hours","18","55","=B6*C6","Two installers"],
+       ["Contactor LC1D50A, 230 V coil","1","486","=B2*C2","Nore Electrical Wholesale"],
+       ["Overload relay","1","94","=B3*C3",""],
+       ["Cable, glands and sundries","1","62","=B4*C4",""],
+       ["Labour, hours","4","58","=B5*C5","One electrician"],
        [],
-       ["Subtotal","","","=SUM(D2:D6)",""],
-       ["Trade discount 8%","","","=-D8*0.08","Tier two"],
-       ["VAT 13.5%","","","=(D8+D9)*0.135",""],
-       ["Total","","","=D8+D9+D10",""]
+       ["Subtotal","","","=SUM(D2:D5)",""],
+       ["Parts margin 12%","","","=(D2+D3+D4)*0.12","Per maintenance agreement"],
+       ["VAT 13.5%","","","=(D7+D8)*0.135",""],
+       ["Total","","","=D7+D8+D9",""]
      ]},
-    {name:"Margins", widths:{A:210}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
+    {name:"Rates", widths:{A:220}, fmt:{B:"eur"}, bold:[1],
      rows:[
-       ["Item","Cost","Sell","Margin"],
-       ["Combi boiler 30kW","1180","1450","=1-B2/C2"],
-       ["Radiator 600 x 1200","71","96.5","=1-B3/C3"],
-       ["Copper pipe 15mm, 3m","8.4","11.8","=1-B4/C4"],
-       ["Fittings pack","14.5","22","=1-B5/C5"],
+       ["Rate","Per hour"],
+       ["Electrician, normal time","58"],
+       ["Electrician, Saturday","87"],
+       ["Apprentice","32"],
+       ["Call-out, first hour","95"]
+     ]}
+  ],
+  "d-overtime": [
+    {name:"December", widths:{A:240}, fmt:{D:"eur"}, bold:[1, 8],
+     rows:[
+       ["Site","Hours","Rate","Cost"],
+       ["ME-2481 Carlow Business Park","186","42","=B2*C2"],
+       ["ME-2470 Slaney Pharma","74","42","=B3*C3"],
+       ["ME-2452 KCC Callan Road","58","42","=B4*C4"],
+       ["ME-2506 Nore Valley Foods","60","42","=B5*C5"],
+       ["Small works","41","42","=B6*C6"],
        [],
-       ["Average","","","=AVERAGE(D2:D5)"]
-     ]}
-  ],
-  "d-vans": [
-    {name:"2026", widths:{A:150}, fmt:{B:"eur", C:"eur", D:"eur", E:"eur"}, bold:[1, 9],
-     rows:[
-       ["Van","Fuel","Tolls","Repairs","Total"],
-       ["Van 01","4120","310","860","=SUM(B2:D2)"],
-       ["Van 02","3890","295","240","=SUM(B3:D3)"],
-       ["Van 03","4410","402","1980","=SUM(B4:D4)"],
-       ["Van 04","3760","188","3120","=SUM(B5:D5)"],
-       ["Van 05","4025","330","410","=SUM(B6:D6)"],
-       ["Van 06","2980","120","95","=SUM(B7:D7)"],
-       [],
-       ["All vans","=SUM(B2:B7)","=SUM(C2:C7)","=SUM(D2:D7)","=SUM(E2:E7)"]
-     ]}
-  ],
-  "d-stock": [
-    {name:"Mallow yard", widths:{A:220}, bold:[1], fmt:{},
-     rows:[
-       ["Item","Bin","Counted","System","Variance"],
-       ["Copper pipe 15mm, 3m","A-04","212","220","=C2-D2"],
-       ["Copper pipe 22mm, 3m","A-05","148","148","=C3-D3"],
-       ["Push-fit elbow 15mm","B-11","640","655","=C4-D4"],
-       ["Radiator valve pair","B-14","96","90","=C5-D5"],
-       ["Expansion vessel 18L","C-02","14","15","=C6-D6"],
-       ["Pressure relief valve","C-07","41","41","=C7-D7"]
-     ]}
-  ],
-  "d-prices": [
-    {name:"Q1 2027", widths:{A:220}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
-     rows:[
-       ["Item","Trade","Retail","Margin"],
-       ["Combi boiler 30kW","1450","1695","=1-B2/C2"],
-       ["Heat pump 8kW","5200","6150","=1-B3/C3"],
-       ["Radiator 600 x 1200","96.5","129","=1-B4/C4"],
-       ["Thermostatic valve","18.9","26.5","=1-B5/C5"],
-       ["Underfloor manifold, 6 port","310","389","=1-B6/C6"]
+       ["All sites","=SUM(B2:B6)","","=SUM(D2:D6)"]
      ]}
   ],
   "d-tpl-costing": [
@@ -243,50 +312,61 @@ export const CANVAS_SHEETS = {
      rows:[
        ["Line","Unit cost","Qty","Total"],
        ["Materials","0","1","=B2*C2"],
-       ["Labour, hours","55","0","=B3*C3"],
-       ["Hire","0","1","=B4*C4"],
-       ["Waste","0","1","=B5*C5"],
+       ["Labour, hours","58","0","=B3*C3"],
+       ["Subcontract","0","1","=B4*C4"],
+       ["Plant and access","0","1","=B5*C5"],
        [],
        ["Job total","","","=SUM(D2:D5)"]
      ]}
   ],
-  "b-prices-25": [
-    {name:"2025", widths:{A:220}, fmt:{B:"eur"}, bold:[1],
-     rows:[["Item","Trade"],["Combi boiler 30kW","1390"],["Radiator 600 x 1200","92"]]}
+  "b-tenders-25": [
+    {name:"2025", widths:{A:90, B:240}, fmt:{C:"eur"}, bold:[1],
+     rows:[["Ref","Project","Our price"],["TN-0541","Kilkenny Packaging Works, warehouse lighting","96400"],["TN-0552","Ossory Schools Trust, Callan","142800"]]}
   ]
 };
 
 /* Trackers and pipelines. who: a key of CANVAS_PEOPLE. value: euro, pipelines only. */
 export const CANVAS_BOARDS = {
-  "d-move": {view:"board",
-    columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
+  "d-smallworks": {view:"table",
+    columns:[{id:"todo", name:"To book"},{id:"doing", name:"Booked"},{id:"parts", name:"Waiting on parts"},{id:"done", name:"Done"}],
     cards:[
-      {id:"c1", title:"Decide on the Ballincollig lease", col:"doing", who:"me", due:"Thu", tag:"High"},
-      {id:"c2", title:"Reassign Van 04 jobs to Little Island", col:"doing", who:"tom", due:"Today", tag:"High"},
-      {id:"c3", title:"Count and move counter stock", col:"todo", who:"niamh", due:"5 Dec", tag:"Medium"},
-      {id:"c4", title:"Redirect supplier deliveries", col:"todo", who:"tom", due:"8 Dec", tag:"Medium"},
-      {id:"c5", title:"Tell trade customers about the move", col:"todo", who:"aoife", due:"10 Dec", tag:"Low"},
-      {id:"c6", title:"Back up the counter PC", col:"done", who:"niamh", due:"Done", tag:"Low"},
-      {id:"c7", title:"Get three quotes for removals", col:"done", who:"tom", due:"Done", tag:"Medium"}
+      {id:"s1", title:"SW-1042 Kilkenny Packaging Works, Line 2 conveyor motor, fifth visit", col:"parts", who:"jamie", due:"Fri 18/12", tag:"High"},
+      {id:"s2", title:"SW-1047 Castlecomer Credit Union, emergency lighting annual test", col:"doing", who:"mc", due:"Mon 21/12", tag:"Medium"},
+      {id:"s3", title:"SW-1049 Ossory Schools Trust, fire alarm panel service", col:"doing", who:"mc", due:"Tue 22/12", tag:"Medium"},
+      {id:"s4", title:"SW-1051 Nore Valley Foods, cold room lighting", col:"todo", who:"declan", due:"07/01/2027", tag:"Low"},
+      {id:"s5", title:"SW-1053 Slaney Pharma, two EV chargers in the visitor car park", col:"todo", who:"mc", due:"11/01/2027", tag:"Low"},
+      {id:"s6", title:"SW-1038 Suir Quay Logistics, dock leveller isolator", col:"done", who:"kevin", due:"Done", tag:"Medium"},
+      {id:"s7", title:"SW-1044 Kilkenny County Council, Parliament Street lantern", col:"done", who:"paddy", due:"Done", tag:"Low"}
     ]},
-  "d-monthend": {view:"table",
-    columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
+  "d-weekend": {view:"board",
+    columns:[{id:"todo", name:"Needs cover"},{id:"doing", name:"Asked"},{id:"done", name:"Covered"}],
     cards:[
-      {id:"m1", title:"Bank reconciliation, all accounts", col:"done", who:"aoife", due:"28 Nov", tag:"High"},
-      {id:"m2", title:"Accruals for November", col:"doing", who:"aoife", due:"28 Nov", tag:"Medium"},
-      {id:"m3", title:"Stock valuation from the Mallow count", col:"doing", who:"niamh", due:"29 Nov", tag:"Medium"},
-      {id:"m4", title:"Xero postings matched to the ledger", col:"todo", who:"tom", due:"29 Nov", tag:"High"},
-      {id:"m5", title:"Management pack to Martin", col:"todo", who:"aoife", due:"2 Dec", tag:"Medium"}
+      {id:"w1", title:"ME-2506 Nore Valley Foods shutdown, Sat 19/12, 06:00 to 18:00", col:"todo", who:"declan", due:"Sat 19/12", tag:"High"},
+      {id:"w2", title:"ME-2470 Slaney Pharma ATEX inspection, Sat 19/12", col:"doing", who:"tadhg", due:"Sat 19/12", tag:"Medium"},
+      {id:"w3", title:"ME-2481 Carlow Business Park second fix, Sat 19/12", col:"done", who:"noel", due:"Sat 19/12", tag:"Medium"},
+      {id:"w4", title:"ME-2452 KCC Callan Road switch-over, Sun 20/12, 22:00", col:"done", who:"kevin", due:"Sun 20/12", tag:"Medium"},
+      {id:"w5", title:"Emergency call-out cover, 26/12 to 27/12", col:"done", who:"tadhg", due:"26/12", tag:"Low"}
     ]},
-  "d-pipeline": {view:"board",
-    columns:[{id:"new", name:"New"},{id:"quoted", name:"Quoted"},{id:"talks", name:"Negotiating"},{id:"won", name:"Won"}],
+  "d-snags": {view:"table",
+    columns:[{id:"todo", name:"Open"},{id:"doing", name:"In progress"},{id:"done", name:"Closed"}],
     cards:[
-      {id:"p1", title:"Carrigaline Homes", col:"new", who:"me", due:"Intro call Fri", value:18400},
-      {id:"p2", title:"Bandon Heating Services", col:"new", who:"aoife", due:"Waiting on plans", value:9800},
-      {id:"p3", title:"Kinsale Builders", col:"quoted", who:"me", due:"Quote sent 18 Nov", value:12250},
-      {id:"p4", title:"O'Leary Mechanical", col:"quoted", who:"tom", due:"Quote sent 20 Nov", value:6900},
-      {id:"p5", title:"Cobh Developments", col:"talks", who:"me", due:"Pricing call Mon", value:31000},
-      {id:"p6", title:"Ó Riain, Glanmire", col:"won", who:"aoife", due:"Account opened", value:4300}
+      {id:"n1", title:"Level 1 corridor: two emergency luminaires to move onto the test circuit", col:"doing", who:"noel", due:"Fri 18/12", tag:"High"},
+      {id:"n2", title:"Unit 3 DB: circuit chart to fix inside the door", col:"todo", who:"noel", due:"Mon 21/12", tag:"Medium"},
+      {id:"n3", title:"Fire alarm: cause and effect witness test with Barrow Valley", col:"todo", who:"grainne", due:"06/01/2027", tag:"High"},
+      {id:"n4", title:"Riser L2: fire stopping around the containment", col:"doing", who:"orla", due:"Tue 22/12", tag:"High"},
+      {id:"n5", title:"Car park: re-aim column 6 lantern", col:"todo", who:"noel", due:"07/01/2027", tag:"Low"},
+      {id:"n6", title:"Unit 1: replace four scratched socket faceplates", col:"done", who:"noel", due:"Done", tag:"Low"}
+    ]},
+  "d-tender-pipe": {view:"board",
+    columns:[{id:"new", name:"Pricing"},{id:"quoted", name:"Submitted"},{id:"talks", name:"Clarifications"},{id:"won", name:"Won"}],
+    cards:[
+      {id:"p1", title:"TN-0622 Carlow Business Park phase 2", col:"new", who:"fiona", due:"Due 08/01/2027", value:528000},
+      {id:"p2", title:"TN-0614 Castlecomer Credit Union", col:"quoted", who:"eamon", due:"Sent 28/10/2026", value:94800},
+      {id:"p3", title:"TN-0618 Kilkenny Packaging Works, Line 4", col:"quoted", who:"fiona", due:"Sent 11/11/2026", value:268300},
+      {id:"p4", title:"TN-0620 Ossory Schools Trust, Thomastown", col:"quoted", who:"eamon", due:"Sent 25/11/2026", value:158900},
+      {id:"p5", title:"TN-0603 Suir Quay Logistics, Waterford", col:"talks", who:"fiona", due:"Answered 20/11/2026", value:742000},
+      {id:"p6", title:"TN-0607 Slaney Pharma QC laboratory", col:"talks", who:"fiona", due:"Interview 03/12/2026", value:1184000},
+      {id:"p7", title:"TN-0598 St Canice's school extension", col:"won", who:"eamon", due:"On site", value:186500}
     ]}
 };
 
@@ -297,11 +377,10 @@ export const CANVAS_TEMPLATES = [
   {id:"t-tracker", kind:"tracker", title:"Blank tracker", sub:"Table and board views", blank:true},
   {id:"t-pipeline", kind:"pipeline", title:"Blank pipeline", sub:"Stages you drag cards through", blank:true},
   {id:"t-meeting", kind:"page", title:"Meeting notes", sub:"Who was there, decisions, actions", from:"t-meeting"},
-  {id:"t-proposal", kind:"page", title:"Client proposal", sub:"Scope, price, programme, terms", from:"d-tpl-proposal"},
-  {id:"t-survey", kind:"page", title:"Site survey", sub:"Property, readings, recommendation", from:"d-tpl-survey"},
+  {id:"t-quote", kind:"page", title:"Small works quote", sub:"Scope, price, access, terms", from:"d-tpl-quote"},
+  {id:"t-rams", kind:"page", title:"RAMS", sub:"Hazards, controls, method, sign-off", from:"d-tpl-rams"},
   {id:"t-costing", kind:"sheet", title:"Job costing", sub:"Materials, labour and a job total", from:"d-tpl-costing"},
-  {id:"t-stock", kind:"sheet", title:"Stock count", sub:"Counted against the system", from:"d-stock"},
-  {id:"t-checklist", kind:"tracker", title:"Month-end checklist", sub:"Owners, due dates, status", from:"d-monthend"},
-  {id:"t-sales", kind:"pipeline", title:"Sales pipeline", sub:"New to won, with values", from:"d-pipeline"},
-  {id:"t-onboard", kind:"page", title:"Staff onboarding", sub:"The first week, step by step", from:"d-onboarding"}
+  {id:"t-snags", kind:"tracker", title:"Snag list", sub:"Owners, due dates, status", from:"d-snags"},
+  {id:"t-tenders", kind:"pipeline", title:"Tender pipeline", sub:"Pricing to won, with values", from:"d-tender-pipe"},
+  {id:"t-onboard", kind:"page", title:"Apprentice onboarding", sub:"The first week, step by step", from:"d-onboarding"}
 ];

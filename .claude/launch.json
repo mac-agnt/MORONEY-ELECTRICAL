@@ -2,17 +2,28 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "pulse-dev",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5176", "--strictPort"],
-      "port": 5176,
+      "name": "moroney-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5186",
+        "--strictPort"
+      ],
+      "port": 5186,
       "autoPort": false
     },
     {
-      "name": "pulse-dev-alt",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5177", "--strictPort"],
-      "port": 5177,
+      "name": "moroney-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "--port",
+        "5187",
+        "--strictPort"
+      ],
+      "port": 5187,
       "autoPort": false
     }
   ]

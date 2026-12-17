@@ -60,7 +60,7 @@ export default function PeopleAddPanel({ v }: Props) {
           </div>
           <label className="ad-field">
             <span>Name</span>
-            <input className="ad-input" value={draft.name ?? ""} onChange={pm.setRoleName} placeholder="For example, Yard supervisor" autoFocus />
+            <input className="ad-input" value={draft.name ?? ""} onChange={pm.setRoleName} placeholder="For example, Fire alarm engineer" autoFocus />
           </label>
           <div className="ad-field">
             <span>Scope</span>

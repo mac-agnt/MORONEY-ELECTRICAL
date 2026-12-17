@@ -119,6 +119,10 @@
 @keyframes hmBar{from{transform:scaleX(0)}}
 .hm-tr.is-head .hm-td{font-size:11.5px;font-weight:500;color:var(--faint)}
 .hm-tr:not(.is-head):hover{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+.hm-tr.is-link{cursor:pointer}
+.hm-tr.is-link .hm-td.is-name{color:var(--ink);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.hm-tr.is-link:hover .hm-td.is-name{text-decoration-color:var(--accent)}
+.hm-tr.is-link:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
 .hm-td{min-width:0;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-td.is-name{color:var(--ink);font-weight:500}
 .hm-td.is-num{justify-self:end;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -272,3 +276,15 @@
   .hm-think{animation:none;background:none;color:var(--dim)}
   .hm-bar::after{animation:none}
 }
+
+/* Operations briefing widget (OpsBriefWidget.tsx) */
+.ob-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ob-list li{border-top:1px solid var(--border)}
+.ob-list li:first-child{border-top:0}
+.ob-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:10px;width:100%;padding:9px 8px;margin:0 -8px;border-radius:12px;color:var(--faint);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.ob-row b{font-size:20px;font-weight:600;letter-spacing:-.5px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.ob-row span{font-size:13px;line-height:1.35;color:var(--body)}
+.ob-row.is-bad b{color:var(--bad)}
+.ob-row.is-warn b{color:var(--warn)}
+.ob-row:hover{background:var(--surface-2);color:var(--ink)}
+.ob-row:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}

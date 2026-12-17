@@ -6,8 +6,8 @@ import { Alluvial, Quadrant, type Flow, type Point } from "../viz";
 import { sum, type AreaProps } from "./types";
 
 const CH_COLORS = ["var(--c)", "#9fd6f0", "#c8b4f0", "#7fd8a4", "#e2a08c"];
-// How well each channel tends to convert, relative to the rest. Referrals close best.
-const QUALITY: Record<string, number> = { referral: 1.35, direct: 1.12, search: 0.84, "trade shows": 0.7 };
+// How well tenders to each client tend to convert, relative to the rest. Direct work closes best.
+const QUALITY: Record<string, number> = { "direct to client": 1.35, "ossory construction": 1.12, "barrowline contracts": 0.84, "dunmore build group": 0.9, "liffey ridge contractors": 0.7 };
 
 /* Share n out across weights so the parts are whole numbers that add up exactly. */
 function apportion(n: number, weights: number[], caps: number[]) {
@@ -26,8 +26,8 @@ function apportion(n: number, weights: number[], caps: number[]) {
   return out;
 }
 
-/* Marketing: follow each channel through the funnel, see where the money works,
-   and the enquiries trend. Hovering a channel anywhere lights it up everywhere. */
+/* Estimating: follow tenders to each client from invitation to win, see where estimating time pays,
+   and the monthly trend. Hovering a client anywhere lights it up everywhere. */
 export default function Marketing({ a, color, series }: AreaProps) {
   const fmt = M.fmtFor(a.chartUnit);
   const [active, setActive] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export default function Marketing({ a, color, series }: AreaProps) {
     return row ? M.parseNum(row[3]) : 0;
   };
   const points: Point[] = flows.map((f) => {
-    const won = f.counts[2] ?? 0;
+    const won = f.counts[f.counts.length - 1] ?? 0;
     const win = f.counts[0] ? (100 * won) / f.counts[0] : 0;
     const c = cost(f.key);
     return {
@@ -60,7 +60,7 @@ export default function Marketing({ a, color, series }: AreaProps) {
       y: win,
       size: f.counts[0],
       color: f.color,
-      note: c === 0 ? `${won} won from ${f.counts[0]}, at no cost per enquiry` : `€${(c * f.counts[0]).toLocaleString("en-IE", { maximumFractionDigits: 0 })} spent for ${won} won`,
+      note: `${won} won from ${f.counts[0]} invitations, about €${(c * f.counts[0]).toLocaleString("en-IE", { maximumFractionDigits: 0 })} of estimating time`,
     };
   });
   const endToEnd = totals.length ? Math.round((100 * totals[totals.length - 1]) / totals[0]) : 0;
@@ -70,12 +70,12 @@ export default function Marketing({ a, color, series }: AreaProps) {
     <>
       <div className="ma-row ma-row-a">
         <Card
-          title="From channel to repeat order"
-          meta="Hover a channel to follow it through every stage"
+          title="From invitation to award"
+          meta="Hover a client to follow its tenders through every stage"
           style={{ "--i": 0 } as CSSProperties}
           actions={<Chip tone="accent">{endToEnd}% end to end</Chip>}
         >
-          <div className="ma-legend" role="group" aria-label="Channels">
+          <div className="ma-legend" role="group" aria-label="Clients">
             {flows.map((f) => (
               <button
                 key={f.key}
@@ -93,8 +93,8 @@ export default function Marketing({ a, color, series }: AreaProps) {
           </div>
           <Alluvial stages={stages} flows={flows} active={active} onActive={setActive} />
         </Card>
-        <Card title="Where to spend" meta="Cost per enquiry against win rate, sized by enquiries" style={{ "--i": 1 } as CSSProperties}>
-          <Quadrant points={points} xFmt={(n) => "€" + n.toFixed(2)} yFmt={(n) => n.toFixed(0) + "%"} xLabel="Cost per enquiry" yLabel="Win rate" active={active} onActive={setActive} />
+        <Card title="Where estimating pays" meta="Estimating cost per invitation against win rate, sized by invitations" style={{ "--i": 1 } as CSSProperties}>
+          <Quadrant points={points} xFmt={(n) => "€" + n.toFixed(2)} yFmt={(n) => n.toFixed(0) + "%"} xLabel="Cost per invitation" yLabel="Win rate" active={active} onActive={setActive} />
           {best && (
             <p className="ma-note">
               <b>{best.label}</b> wins {best.y.toFixed(0)}% of what it brings in. Worth asking happy customers for more of them.
@@ -104,10 +104,10 @@ export default function Marketing({ a, color, series }: AreaProps) {
       </div>
 
       <div className="ma-row ma-row-a">
-        <Card title="Enquiries by month" meta="Against the same months last year" style={{ "--i": 2 } as CSSProperties}>
+        <Card title="Tenders by month" meta="Against the same months last year" style={{ "--i": 2 } as CSSProperties}>
           <TrendChart labels={series.labels} cur={series.cur} prev={series.prev} color={color} fmt={fmt} curLabel="This year" prevLabel="Last year" height={200} />
         </Card>
-        <Card title="Channels" meta="Last 30 days" pad={false} style={{ "--i": 3 } as CSSProperties}>
+        <Card title="Who we tender to" meta="This year" pad={false} style={{ "--i": 3 } as CSSProperties}>
           <div className="ma-ch">
             <div className="ma-ch-row is-head">
               <span>{a.tableCols[0]}</span>

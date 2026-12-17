@@ -736,7 +736,7 @@ export default function Calendar({ v }: { v: any }) {
               {(["mine", "everyone"] as const).map((w) => (
                 <button key={w} type="button" role="menuitemradio" aria-checked={who === w} className="ui-menu-item" onClick={() => { setWho(w); setMenu(null); }}>
                   <span className="ui-menu-icon"><Ico d={w === "mine" ? "user" : "users"} size={15} /></span>
-                  <span className="ui-menu-label">{w === "mine" ? "Mine" : "Everyone at Kilbride Group"}</span>
+                  <span className="ui-menu-label">{w === "mine" ? "Mine" : "Everyone at Moroney Electrical"}</span>
                   {who === w && <Ico d="check" size={13} sw={2.4} className="cl-menu-check" />}
                 </button>
               ))}
@@ -780,7 +780,7 @@ export default function Calendar({ v }: { v: any }) {
           <div className="cl-pop-row"><Ico d="clock" size={14} /> {M.longDay(M.parse(popEv.date))} · {M.hm(popEv.start)} to {M.hm(popEv.end)}</div>
           {popEv.series && <div className="cl-pop-row"><Ico d="repeat" size={14} /> {M.repeatLabel(M.seriesDays(popEv.series) || [])}</div>}
           {popEv.place && <div className="cl-pop-row"><Ico d="pin" size={14} /> {popEv.place}</div>}
-          {popEv.meet && <div className="cl-pop-row"><Ico d="video" size={14} /> Google Meet</div>}
+          {popEv.meet && <div className="cl-pop-row"><Ico d="video" size={14} /> Teams meeting</div>}
           {popEv.agent && <div className="cl-pop-row"><Ico d="sparkle" size={14} /> Run by {popEv.agent}</div>}
           {popEv.task && <div className="cl-pop-row"><Ico d="checkbox" size={14} /> Time blocked for a task in Up next</div>}
           {popEv.note && <p className="cl-pop-note">{popEv.note}</p>}
