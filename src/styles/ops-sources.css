@@ -1,0 +1,87 @@
+/* Connected Systems (views/pages/ops/Sources.tsx and sources/). Theme tokens only; a connector's
+   tile takes its app icon colour from components/brandMarks.tsx. */
+
+.src-pad{margin:0;padding:6px 20px 18px;font-size:13px}
+.src-inline{display:inline-flex;align-items:center;gap:6px}
+.src-tile{display:inline-grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 8%,transparent)}
+
+/* connector cards */
+.src-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.src-card{gap:12px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.src-card.is-focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-faint)}
+.src-card-head{display:flex;align-items:center;gap:12px;scroll-margin:120px}
+.src-card-head .ops-cell2{flex:1}
+.src-name{font-size:15px;font-weight:600;color:var(--ink)}
+.src-holds{margin:0;font-size:13px;line-height:1.5;color:var(--body);min-height:39px}
+.src-kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px}
+.src-kv dt{color:var(--dim)}
+.src-kv dd{margin:0;color:var(--ink);display:flex;flex-direction:column;min-width:0}
+.src-kv dd small{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.src-stale{margin:0;padding:9px 12px;border-radius:12px;background:var(--warn-soft);color:var(--ink);font-size:12.5px;line-height:1.45}
+.src-card-foot{margin-top:auto}
+.src-note{display:flex;gap:10px;align-items:flex-start;padding:18px 20px;border-radius:var(--card-r,18px);border:1px dashed var(--border-strong);color:var(--dim)}
+.src-note svg{flex:none;margin-top:2px;color:var(--accent)}
+.src-note p{margin:0;font-size:13px;line-height:1.55}
+
+/* matching issues */
+.src-issues{list-style:none;margin:0;padding:0}
+.src-issues li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 20px;border-top:1px solid var(--border)}
+.src-issue-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.src-issue-top b{color:var(--ink)}
+.src-issue-body p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--body)}
+.src-fix{display:flex;align-items:flex-start;gap:6px;color:var(--dim)!important;font-size:12.5px!important}
+.src-fix svg{flex:none;margin-top:2px;color:var(--accent)}
+.src-fix b{color:var(--ink);font-weight:600}
+.src-resolved{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 20px 16px;border-top:1px solid var(--border);font-size:12px}
+
+/* sync events */
+.src-events{list-style:none;margin:0;padding:0 0 6px}
+.src-events li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 20px;border-top:1px solid var(--border)}
+.src-events b{font-size:12.5px;font-weight:500;white-space:normal}
+.src-ev-src{display:inline-grid;place-items:center;color:var(--dim)}
+
+/* import preview */
+.src-imp{display:flex;flex-direction:column;overflow-x:auto}
+.src-imp-row{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 90px minmax(200px,2fr) 96px 120px 96px minmax(150px,1fr);gap:12px;align-items:center;min-height:52px;padding:0 20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--body);min-width:980px;transition:opacity .2s var(--ease)}
+.src-imp-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-imp-row.is-head{min-height:38px;border-top:0;font-size:11.5px;font-weight:500;color:var(--faint)}
+.src-imp-row.is-off{opacity:.45}
+.src-imp-row .is-num{text-align:right}
+.src-imp-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.5}
+
+/* WhatsApp */
+.src-msg{gap:14px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.src-msg.is-focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-faint)}
+.src-msg-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.src-msg-via{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.src-bubble-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.src-bubble-row.has-photo{grid-template-columns:minmax(0,1fr) 180px}
+.src-bubble{margin:0;padding:12px 14px;border-radius:4px 16px 16px 16px;background:var(--surface-2);color:var(--ink);font-size:14px;line-height:1.55}
+.src-msg-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--surface-2)}
+.src-proposal{border-radius:14px;border:1px solid var(--accent-line);background:var(--accent-faint);overflow:hidden}
+.src-proposal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.src-proposal-head>span{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.src-proposal-head svg{color:var(--accent)}
+.src-diff{display:flex;flex-direction:column;background:var(--surface)}
+.src-diff-row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.6fr);gap:12px;align-items:center;padding:9px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--body)}
+.src-diff-row.is-head{font-size:11.5px;color:var(--faint);font-weight:500;padding-top:7px;padding-bottom:7px}
+.src-diff-row>span:first-child{color:var(--dim)}
+.src-diff-now{color:var(--dim)}
+.src-diff-row.is-changed .src-diff-after{color:var(--ink);font-weight:500}
+.src-hist{list-style:none;margin:0;padding:0 0 6px}
+.src-hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 20px;border-top:1px solid var(--border)}
+.src-hist b{font-size:12.5px;font-weight:500;white-space:normal}
+
+@container page (max-width: 1100px){
+  .src-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container page (max-width: 700px){
+  .src-cards{grid-template-columns:minmax(0,1fr)}
+  .src-bubble-row.has-photo{grid-template-columns:minmax(0,1fr)}
+  .src-diff-row{grid-template-columns:90px minmax(0,1fr) minmax(0,1fr)}
+  .src-imp-foot{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .src-card,.src-msg,.src-imp-row{transition:none}
+}

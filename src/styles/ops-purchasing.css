@@ -1,0 +1,105 @@
+/* Purchasing & Materials (src/views/pages/ops/Purchasing.tsx). Theme tokens only. */
+
+/* ── the two problems, side by side ────────────────────────────────── */
+.pu-problems{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:16px;align-items:start}
+.pu-prob{position:relative;display:flex;flex-direction:column;border-radius:var(--card-r,18px);border:1px solid var(--border);background:var(--surface);overflow:visible;scroll-margin-top:16px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.pu-prob header{padding:16px 18px 12px;border-bottom:1px solid var(--border);border-radius:var(--card-r,18px) var(--card-r,18px) 0 0}
+.pu-prob.is-bad header{background:var(--bad-soft)}
+.pu-prob.is-warn header{background:var(--warn-soft)}
+.pu-prob h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:600;letter-spacing:-.2px;color:var(--ink)}
+.pu-prob h2 span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pu-prob.is-bad h2 span{background:var(--bad);color:var(--surface)}
+.pu-prob.is-warn h2 span{background:var(--warn);color:var(--surface)}
+.pu-prob header p{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--body)}
+.pu-prob.is-focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-faint)}
+.pu-prob ul{list-style:none;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column}
+.pu-prob li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 10px;border-top:1px solid var(--border)}
+.pu-prob li:first-child{border-top:0}
+.pu-prob-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pu-prob-main b{font-size:13px;font-weight:600;color:var(--ink)}
+.pu-prob-main small{font-size:12px;color:var(--dim);line-height:1.4}
+.pu-prob-main .pu-prob-impact{color:var(--body)}
+.pu-prob-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pu-days{font-size:11.5px;color:var(--bad);font-weight:600;font-variant-numeric:tabular-nums}
+.pu-clear{display:flex;align-items:center;gap:8px;margin:0;padding:18px;font-size:13px;color:var(--ok);font-weight:500}
+
+/* ── stage strip ───────────────────────────────────────────────────── */
+.pu-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-bottom:16px;border:1px solid var(--border);border-radius:var(--card-r,18px);background:var(--surface);overflow:hidden}
+.pu-stage{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:2px;padding:14px 16px 13px;border-left:1px solid var(--border);transition:background-color .16s var(--ease)}
+.pu-stage:first-child{border-left:0}
+.pu-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--track);transform-origin:left;transition:background-color .16s var(--ease)}
+.pu-stage.is-warn::after{background:var(--warn)}
+.pu-stage.is-accent::after{background:var(--accent)}
+.pu-stage.is-ok::after{background:var(--ok)}
+.pu-stage.is-info::after{background:var(--border-strong)}
+.pu-stage:hover{background:var(--surface-2)}
+.pu-stage.is-on{background:var(--accent-faint)}
+.pu-stage:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
+.pu-stage-n{grid-row:1;align-self:center;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:700;background:var(--track);color:var(--dim)}
+.pu-stage b{grid-row:1;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.pu-stage-count{grid-column:1 / span 2;font-size:24px;font-weight:600;letter-spacing:-.8px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px}
+.pu-stage small{grid-column:1 / span 2;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* ── queue ─────────────────────────────────────────────────────────── */
+.pu-queue .ui-card-head{flex-wrap:wrap}
+.pu-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pu-tools .ui-field{min-width:220px}
+.pu-active{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px;border-top:1px solid var(--border);background:var(--surface-2)}
+.pu-active-chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ink);font-size:12px;font-weight:500}
+.pu-active-chip:hover{background:var(--accent-faint)}
+.pu-active-chip:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.pu-scroll{overflow-x:auto;scrollbar-width:thin}
+.pu-scroll .ui-table{min-width:1220px}
+.pu-impact{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}
+.pu-impact.is-bad{color:var(--bad)}
+.pu-done{font-size:12px}
+.pu-board{padding:14px 16px 16px}
+.pu-board .ops-col{min-height:140px}
+.pu-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:12px;color:var(--ink)}
+.pu-card-late{border-color:color-mix(in oklab,var(--bad) 45%,var(--border))}
+.pu-col-empty{padding:8px 4px;font-size:11.5px;color:var(--faint)}
+
+/* ── drawer ────────────────────────────────────────────────────────── */
+.pu-d{display:flex;flex-direction:column;gap:18px}
+.pu-d-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pu-d-sec{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--border)}
+.pu-d-sec h3{margin:0;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pu-next{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--accent-line);background:var(--accent-faint)}
+.pu-next>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pu-next b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.pu-next span{font-size:12.5px;line-height:1.45;color:var(--body)}
+.pu-confirm{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;border:1px solid var(--accent-line);background:var(--surface);animation:puIn .22s var(--ease) both}
+.pu-confirm h4{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.pu-explain{margin:0;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:12.5px;line-height:1.5;color:var(--body)}
+.pu-result{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--ok-soft);color:var(--ok);animation:puIn .22s var(--ease) both}
+.pu-result p{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--ink)}
+.pu-result p:last-child{margin:0}
+.pu-unblock{display:flex;gap:14px;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--surface)}
+.pu-unblock.is-bad{border-color:color-mix(in oklab,var(--bad) 40%,var(--border))}
+.pu-unblock-img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;flex:none;background:var(--surface-2)}
+.pu-unblock>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pu-unblock p{margin:0;font-size:13px;color:var(--ink);line-height:1.45}
+.pu-unblock .pu-unblock-impact{font-size:12.5px;color:var(--body)}
+.pu-unblock small{font-size:12px;color:var(--faint)}
+.pu-new{display:flex;flex-direction:column;gap:14px}
+@keyframes puIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+@container page (max-width: 1100px){
+  .pu-problems{grid-template-columns:minmax(0,1fr)}
+  .pu-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pu-stage:nth-child(5){border-left:0}
+  .pu-stage:nth-child(n+5){border-top:1px solid var(--border)}
+}
+@container page (max-width: 640px){
+  .pu-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pu-stage:nth-child(odd){border-left:0}
+  .pu-stage:nth-child(n+3){border-top:1px solid var(--border)}
+  .pu-prob li{grid-template-columns:minmax(0,1fr)}
+  .pu-prob-side{flex-direction:row;align-items:center;justify-content:space-between}
+  .pu-tools .ui-field{min-width:0;flex:1}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .pu-confirm,.pu-result{animation:none}
+  .pu-prob,.pu-stage,.pu-stage::after{transition:none}
+}
