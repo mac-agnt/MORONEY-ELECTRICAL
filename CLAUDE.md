@@ -1,5 +1,19 @@
 # Pulse template: rules for customising
 
+## This copy: Moroney Electrical
+
+This copy runs Moroney Electrical's operations. It adds an **Operations** group to the top of the rail's groups, before Dashboards and Workspace (Home and Briefing still come first, and the Dashboards and Workspace groups keep their order).
+That is a deliberate exception to rule 1 below, agreed for this client.
+
+- **One store.** Every operations record (jobs, costs, tickets, materials, tenders, roster, quality, actions, meetings, connectors, WhatsApp) lives in `src/ops/` : `seed.ts` (fictional data, dates relative to today), `store.ts` (actions, localStorage key `moroney.ops`, `ops.reset()`), `calc.ts` (every derived number: forecast final cost, margin, exceptions, briefing counts), `nav.ts` (rail rows and `openOps` / `openRef` / `useFocus`).
+- **Pages** are in `src/views/pages/ops/`, routed by `OpsRouter.tsx`, each with its own `src/styles/ops-*.css`. Shared pieces are in `ops/kit.tsx` and `styles/ops.css`.
+- **AI** answers come from `src/ops/ai.ts`, read from the store only. Anything that changes a record asks for confirmation in the thread first.
+- **Personas**: the avatar at the bottom of the rail opens Change view (Sean, Marie-Claire, Jamie). Jamie gets the phone-first `FieldApp.tsx`, which never shows commercial figures.
+- **Template items tied to the store**: the island and brief's `po` need (approval `a1`, the SW-1042 contactor), `visit` (Saturday's ME-2506 supervisor) and approval `a2` (ME-2481 variation V-02) are kept in step with the store by `syncOps()` in `PulseLogic.js`.
+- Settings has Reset demo data; the persona popover has it too.
+- `npm run` fails in this folder because of the colon in its path. Run `node node_modules/typescript/bin/tsc -b` and `node node_modules/vite/bin/vite.js` directly.
+
+
 This repo is a template. It gets copied and re-skinned for each client (new name, data, labels, colours).
 When customising, follow these rules. They override anything a client brief implies.
 
